@@ -1,6 +1,5 @@
 import React from 'react';
-import { ArrowRight, Drone, Camera, Wifi, Shield, Zap } from 'lucide-react';
-import { a } from 'framer-motion/dist/types.d-DsEeKk6G';
+import { ArrowRight, Drone, Wifi, Shield, Zap } from 'lucide-react';
 
 const Projects: React.FC = () => {
   const projects = [
