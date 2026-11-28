@@ -1,6 +1,6 @@
 import React from 'react';
-import { Github, Instagram, Linkedin, Mail, MapPin } from 'lucide-react';
-import logoImage from '../img/logo.png';
+import { Github, Instagram, Linkedin } from 'lucide-react';
+import ndLeprechaun from '../img/nd-leprechaun.png';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -12,138 +12,88 @@ const Footer: React.FC = () => {
   ];
 
   const quickLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'Projects', href: '#projects' },
+    { name: 'Competitions', href: '#competitions' },
     { name: 'Documentation', href: '#documentation' },
     { name: 'About', href: '#about' },
     { name: 'Team', href: '#team' },
     { name: 'Sponsors', href: '#sponsors' },
-    { name: 'Outcomes', href: '#outcomes' },
     { name: 'Contact', href: '#contact' },
   ];
 
-  const projectLinks = [
-    { name: 'Autonomous Fleet', href: '#projects' },
-    { name: 'FPV Racing', href: '#projects' },
-    { name: 'Search & Rescue', href: '#projects' },
-    { name: 'Aerial Photography', href: '#projects' },
-  ];
-
   return (
-    <footer className="bg-dark-surface border-t border-dark-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Brand Section */}
-          <div className="lg:col-span-1">
-            <div className="flex items-center space-x-2 mb-4">
-              <img 
-                src={logoImage} 
-                alt="UAV ND Logo" 
-                className="w-16 h-16 object-contain"
-              />
-              <span className="text-xl font-display font-bold text-white">UAV ND</span>
-            </div>
-            <p className="text-gray-400 mb-6 leading-relaxed">
-              Notre Dame's premier student organization for unmanned aerial vehicle technology, 
-              innovation, and education.
+    <footer className="grain relative overflow-hidden bg-closing text-paper">
+      <div className="relative z-[2] px-[6%] md:px-[7%] pt-[55px] md:pt-[78px] pb-6">
+        <div className="font-mono text-[10px] tracking-[1px] text-accent-light mb-6">
+          08 / NEXT FLIGHT
+        </div>
+
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 md:mb-[70px]">
+          <div className="flex items-end gap-4 md:gap-6 min-w-0">
+            <img
+              src={ndLeprechaun}
+              alt="Notre Dame Fighting Irish leprechaun"
+              className="h-[clamp(120px,18vw,220px)] w-auto object-contain shrink-0"
+            />
+            <h2 className="headline text-[clamp(45px,6vw,90px)] max-w-[680px] m-0">
+              Ready to<br />build.
+            </h2>
+          </div>
+          <a href="#contact" className="inline-flex items-center self-start px-5 py-4 bg-accent text-nd-blue font-mono text-[11px] tracking-[1px] uppercase hover:bg-accent-light transition-colors">
+            Contact the team →
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+          <div>
+            <p id="footer-nav-label" className="font-mono text-[10px] tracking-[1px] text-accent-soft mb-3">NAVIGATION</p>
+            <nav aria-labelledby="footer-nav-label">
+              <ul className="space-y-2">
+                {quickLinks.map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={link.href}
+                      className="font-mono text-[12px] text-white/90 hover:text-white transition-colors"
+                    >
+                      {link.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] tracking-[1px] text-accent-soft mb-3">CONTACT</p>
+            <p className="font-mono text-[12px] text-white/90 mb-1">
+              <a href="mailto:uavnd@nd.edu" className="hover:text-white transition-colors">uavnd@nd.edu</a>
             </p>
-            <div className="flex space-x-4">
+            <p className="font-mono text-[12px] text-white/90">Fitzpatrick Hall · A54</p>
+            <p className="font-mono text-[12px] text-white/90">Notre Dame, IN 46556</p>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] tracking-[1px] text-accent-soft mb-3">CHANNELS</p>
+            <div className="flex gap-4">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
                   <a
                     key={social.name}
                     href={social.href}
-                    className="text-gray-400 hover:text-nd-gold transition-colors duration-200"
-                    aria-label={social.name}
+                    className="text-white hover:text-accent-soft transition-colors"
+                    aria-label={`UAV ND on ${social.name}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" aria-hidden="true" />
                   </a>
                 );
               })}
             </div>
           </div>
-
-          {/* Quick Links */}
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-nd-gold transition-colors duration-200"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Projects */}
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-4">Our Projects</h3>
-            <ul className="space-y-2">
-              {projectLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-nd-gold transition-colors duration-200"
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Info */}
-          <div>
-            <h3 className="text-lg font-semibold text-white mb-4">Contact Info</h3>
-            <div className="space-y-3">
-              <div className="flex items-center space-x-3">
-                <Mail className="w-4 h-4 text-nd-gold" />
-                <span className="text-gray-400">uavnd@nd.edu</span>
-              </div>
-              <div className="flex items-center space-x-3">
-                <MapPin className="w-4 h-4 text-nd-gold" />
-                <span className="text-gray-400">Fitzpatrick Hall of Engineering - A54</span>
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="border-t border-dark-border mt-8 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="text-gray-400 text-sm mb-4 md:mb-0">
-              © {currentYear} UAV ND - University of Notre Dame. All rights reserved.
-            </div>
-            <div className="flex space-x-6 text-sm">
-              <button
-                type="button"
-                className="text-gray-400 hover:text-nd-gold transition-colors"
-                onClick={() => alert("Coming soon")}
-              >
-                Privacy Policy
-              </button>
-              <button
-                type="button"
-                className="text-gray-400 hover:text-nd-gold transition-colors"
-                onClick={() => alert("Coming soon")}
-              >
-                Terms of Service
-              </button>
-              <button
-                type="button"
-                className="text-gray-400 hover:text-nd-gold transition-colors"
-                onClick={() => alert("Coming soon")}
-              >
-                Code of Conduct
-              </button>
-            </div>
-          </div>
+        <div className="border-t border-white/30 pt-[22px] flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-[10px] md:text-[11px] tracking-[0.5px] text-white/85">
+          <span>© {currentYear} UAV ND — UNIVERSITY OF NOTRE DAME</span>
+          <span>PRECISION · RESTRAINT · REALISM</span>
         </div>
       </div>
     </footer>
