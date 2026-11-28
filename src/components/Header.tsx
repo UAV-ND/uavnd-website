@@ -7,7 +7,7 @@ const NdMonogram: React.FC<{ className?: string }> = ({ className = '' }) => (
   <img
     src={ndMonogram}
     alt="Notre Dame Athletics monogram"
-    className={`h-12 w-12 md:h-14 md:w-14 object-contain shrink-0 ${className}`}
+    className={`h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 object-contain shrink-0 ${className}`}
   />
 );
 
@@ -38,6 +38,9 @@ const Header: React.FC = () => {
   useEffect(() => {
     if (!isMenuOpen) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const menu = mobileMenuRef.current;
     const focusable = menu?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled])'
@@ -65,7 +68,10 @@ const Header: React.FC = () => {
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isMenuOpen, closeMenu]);
 
   const navigation = [
@@ -91,19 +97,17 @@ const Header: React.FC = () => {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="h-full px-[5%] md:px-[4.5%] flex items-center justify-between" aria-label="Primary">
-        <a href="#home" className="flex items-center gap-3 md:gap-3.5">
+      <nav className="h-full px-[5%] md:px-[4.5%] flex items-center justify-between gap-3" aria-label="Primary">
+        <a href="#home" className="flex items-center gap-2.5 sm:gap-3 md:gap-3.5 min-w-0">
           <img
             src={logoImage}
             alt="UAV ND logo"
-            className="w-12 h-12 md:w-16 md:h-16 object-contain"
+            className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 object-contain shrink-0"
           />
-          <span>
-            <strong className="block text-xl md:text-[24px] font-bold text-white tracking-[-0.5px] leading-none">
+          <span className="min-w-0">
+            <strong className="block text-lg sm:text-xl md:text-[24px] font-bold text-white tracking-[-0.5px] leading-none">
               UAV ND
             </strong>
-            <small className="block font-mono text-[8px] md:text-[10px] tracking-[1.2px] text-white/90 mt-1.5">
-            </small>
           </span>
         </a>
 
@@ -123,19 +127,16 @@ const Header: React.FC = () => {
           <NdMonogram className="ml-1" />
         </div>
 
-        <div className="hidden md:flex lg:hidden items-center gap-3">
-          <a href="#contact" className="btn-join">JOIN<span className="sr-only"> UAV ND</span></a>
-          <NdMonogram />
-        </div>
-
-        <div className="flex items-center gap-3 lg:hidden">
-          <a href="#contact" className="btn-join hidden sm:inline-flex md:hidden">JOIN<span className="sr-only"> UAV ND</span></a>
-          <NdMonogram className="hidden sm:block md:hidden" />
+        <div className="flex lg:hidden items-center gap-2 sm:gap-3 shrink-0">
+          <a href="#contact" className="btn-join hidden sm:inline-flex">
+            JOIN<span className="sr-only"> UAV ND</span>
+          </a>
+          <NdMonogram className="hidden sm:block" />
           <button
             ref={menuButtonRef}
             type="button"
             onClick={() => setIsMenuOpen((open) => !open)}
-            className="text-white hover:text-accent-soft transition-colors"
+            className="text-white hover:text-accent-soft transition-colors p-1"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-nav"
@@ -156,7 +157,7 @@ const Header: React.FC = () => {
         <div
           id="mobile-nav"
           ref={mobileMenuRef}
-          className="lg:hidden absolute top-full left-0 right-0 bg-ink/98 border-b border-line backdrop-blur-md"
+          className="lg:hidden absolute top-full left-0 right-0 bg-ink border-b border-line shadow-lg max-h-[calc(100dvh-72px)] overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
