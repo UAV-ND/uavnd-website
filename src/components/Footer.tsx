@@ -28,13 +28,13 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 md:mb-[70px]">
-          <div className="flex items-end gap-4 md:gap-6 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-4 md:gap-6 min-w-0">
             <img
               src={ndLeprechaun}
               alt="Notre Dame Fighting Irish leprechaun"
-              className="h-[clamp(120px,18vw,220px)] w-auto object-contain shrink-0"
+              className="h-[clamp(96px,22vw,220px)] w-auto max-w-[40vw] sm:max-w-none object-contain shrink-0 self-start"
             />
-            <h2 className="headline text-[clamp(45px,6vw,90px)] max-w-[680px] m-0">
+            <h2 className="headline text-[clamp(40px,9vw,90px)] max-w-[680px] m-0 leading-[0.95]">
               Ready to<br />build.
             </h2>
           </div>
