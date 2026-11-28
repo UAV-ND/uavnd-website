@@ -19,6 +19,13 @@ export function useBackgroundVideo(
     const video = videoRef.current;
     if (!video) return;
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      video.pause();
+      video.removeAttribute('autoplay');
+      return;
+    }
+
     const ensureMuted = () => {
       video.muted = true;
       video.defaultMuted = true;

@@ -13,8 +13,11 @@ import Footer from './components/Footer';
 function App() {
   return (
     <div className="App">
+      <a href="#main" className="skip-link">
+        Skip to main content
+      </a>
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
         <Documentation />

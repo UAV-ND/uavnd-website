@@ -1,9 +1,8 @@
 import React from 'react';
-import { Award, Building2, Handshake, Users, Briefcase } from 'lucide-react';
+import { Award, Handshake, Users, Briefcase } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 const Sponsors: React.FC = () => {
-
-
   const partnershipBenefits = [
     {
       icon: Users,
@@ -28,57 +27,44 @@ const Sponsors: React.FC = () => {
   ];
 
   return (
-    <section id="sponsors" className="section-padding bg-dark-bg">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-nd-gold/10 border border-nd-gold/20 text-nd-gold text-sm font-medium mb-6">
-            <Building2 className="w-4 h-4 mr-2" />
-            Our Sponsors
-          </div>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-            Partnering for Innovation
-          </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            We're looking for industry partners who share our vision of advancing UAV technology and developing the next generation of engineers.
-          </p>
-        </div>
+    <section id="sponsors" className="section-padding grain bg-ink">
+      <div className="relative z-[2]">
+        <SectionHeader
+          index="05"
+          label="PARTNERS"
+          title={<>Partnering for<br />innovation.</>}
+          description="Industry partners who advance UAV technology and the next generation of engineers."
+        />
 
-        {/* Partnership Benefits */}
-        <div className="mb-16">
-          <h3 className="text-3xl font-display font-bold text-white text-center mb-12">Partnership Benefits</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {partnershipBenefits.map((benefit, index) => {
-              const Icon = benefit.icon;
-              return (
-                <div key={index} className="card text-center">
-                  <div className="w-16 h-16 bg-nd-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <Icon className="w-8 h-8 text-nd-gold" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-white mb-3">{benefit.title}</h4>
-                  <p className="text-gray-300 leading-relaxed">{benefit.description}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line mb-14">
+          {partnershipBenefits.map((benefit, index) => {
+            const Icon = benefit.icon;
+            return (
+              <div key={benefit.title} className="bg-dark-surface p-7 hover:bg-[#24282a] transition-colors">
+                <span className="font-mono text-[11px] text-white/90 block mb-4">
+                  BEN.{String(index + 1).padStart(2, '0')}
+                </span>
+                <div className="w-11 h-11 border border-line flex items-center justify-center text-accent mb-4">
+                  <Icon className="w-5 h-5" />
                 </div>
-              );
-            })}
-          </div>
+                <h4 className="text-[16px] font-bold text-paper mb-2 uppercase tracking-tight">{benefit.title}</h4>
+                <p className="font-mono text-[12px] leading-[1.7] text-white/95">{benefit.description}</p>
+              </div>
+            );
+          })}
         </div>
 
-
-        {/* Call to Action */}
-        <div className="bg-gradient-to-r from-nd-blue to-nd-navy rounded-2xl p-8 border border-dark-border text-center">
-          <h3 className="text-3xl font-display font-bold text-white mb-4">Become a Sponsor</h3>
-          <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            Support the next generation of UAV engineers. 
-            Your partnership helps us continue our mission of innovation and education.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <a href="#contact" className="btn-primary">
-              Contact Us
-            </a>
-            <a href="mailto:uavnd@nd.edu" className="btn-secondary">
-              Email Partnership Team
-            </a>
+        <div className="border border-line p-8 md:p-10 bg-arch-bg flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div>
+            <p className="font-mono text-[10px] tracking-[1px] text-accent-light mb-3">SPONSORSHIP</p>
+            <h3 className="headline text-[clamp(28px,4vw,42px)] mb-3">Become a sponsor.</h3>
+            <p className="text-[14px] text-white/95 max-w-md">
+              Support the next generation of UAV engineers. Your partnership sustains innovation and education.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href="#contact" className="btn-primary">Contact Us</a>
+            <a href="mailto:uavnd@nd.edu" className="btn-secondary">Email Partnership Team</a>
           </div>
         </div>
       </div>

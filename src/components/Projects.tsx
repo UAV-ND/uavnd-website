@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Drone, Wifi, Shield, Zap } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 
 const Projects: React.FC = () => {
   const projects = [
@@ -10,7 +11,6 @@ const Projects: React.FC = () => {
       icon: Zap,
       technologies: ["Autonomous Flight", "AI/ML", "Computer Vision", "Python", "Obstacle Avoidance"],
       status: "Archived",
-      image: "/api/placeholder/400/300",
       link: "https://www.theaigrandprix.com/"
     },
     {
@@ -20,7 +20,6 @@ const Projects: React.FC = () => {
       icon: Shield,
       technologies: ["Prediction Algorithms", "Real-time Tracking", "Intercept Systems", "Evasion Tactics"],
       status: "Research",
-      image: "/api/placeholder/400/300"
     },
     {
       id: 3,
@@ -29,7 +28,6 @@ const Projects: React.FC = () => {
       icon: Zap,
       technologies: ["Formation Flying", "Obstacle Avoidance", "Autonomous Navigation", "Grid Search"],
       status: "Research",
-      image: "/api/placeholder/400/300"
     },
     {
       id: 4,
@@ -38,17 +36,14 @@ const Projects: React.FC = () => {
       icon: Wifi,
       technologies: ["Mesh Networking", "Redundant Control", "Adaptive Routing", "Fleet Management"],
       status: "Research",
-      image: "/api/placeholder/400/300"
-    }, 
+    },
     {
       id: 5,
       title: "2027 RTX Autonomous Vehicle Competition",
       description: "Annual regional Raytheon-sponsored event where STEM students tackle timed autonomous vehicle challenges in friendly competition with other universities.",
-
       icon: Drone,
       technologies: ["Autonomous Vehicle", "Computer Vision", "AI/ML", "Prediction Algorithms"],
       status: "Active",
-      image: "/api/placeholder/400/300",
       link: "https://www.youtube.com/watch?v=TaiLjWskhFQ&t=7s"
     },
     {
@@ -58,126 +53,112 @@ const Projects: React.FC = () => {
       icon: Drone,
       technologies: ["Python", "Computer Vision", "AI/ML", "Prediction Algorithms"],
       status: "Active",
-      image: "/api/placeholder/400/300",
       link: "https://www.trine.edu/innovation-one/aimm/index.aspx"
     },
   ];
 
-  const getStatusColor = (status: string) => {
+  const getStatusClass = (status: string) => {
     switch (status) {
       case 'Active':
-        return 'bg-green-500/20 text-green-400 border-green-500/30';
-      case 'Development':
-        return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
+        return 'status-active';
       case 'Research':
-        return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
-      case 'Comming Soon':
-        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
-      case 'Archived':
-         return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
+      case 'Development':
+        return 'status-research';
       default:
-        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
-      
+        return 'status-archived';
     }
   };
 
+  const sorted = [...projects].sort((a, b) => {
+    if (a.status === 'Active' && b.status !== 'Active') return -1;
+    if (a.status !== 'Active' && b.status === 'Active') return 1;
+    return 0;
+  });
+
   return (
-    <section id="projects" className="section-padding bg-dark-surface">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-nd-gold/10 border border-nd-gold/20 text-nd-gold text-sm font-medium mb-6">
-            <Drone className="w-4 h-4 mr-2" />
-            Our Projects
-          </div>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-            Innovation in Flight
-          </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            From autonomous swarms to competitive racing, we're pushing the boundaries of what's possible with UAV technology.
-          </p>
-        </div>
+    <section id="competitions" className="section-padding grain bg-dark-surface">
+      <div className="relative z-[2]">
+        <SectionHeader
+          index="01"
+          label="COMPETITIONS"
+          title={<>Innovation<br />in flight.</>}
+          description="From autonomous swarms to competitive racing — systems designed, built, and flown by undergraduates."
+        />
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {[...projects]
-            .sort((a, b) => {
-              if (a.status === 'Active' && b.status !== 'Active') return -1;
-              if (a.status !== 'Active' && b.status === 'Active') return 1;
-              return 0;
-          })
-            .map((project, index) => {
-              const Icon = project.icon;
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
+          {sorted.map((project, index) => {
+            const Icon = project.icon;
+            const isActive = project.status === 'Active';
             return (
-              <div
+              <article
                 key={project.id}
-                className="card group hover:shadow-2xl hover:shadow-nd-gold/10 transition-all duration-500"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className={`group relative p-6 md:p-7 min-h-[280px] transition-colors duration-300 ${
+                  isActive ? 'bg-[#2a2618]' : 'bg-ink hover:bg-[#24282a]'
+                }`}
               >
-                {/* Project Image */}
-                <div className="relative mb-6 overflow-hidden rounded-lg">
-                  <div className="w-full h-48 bg-gradient-to-br from-nd-blue to-nd-navy flex items-center justify-center">
-                    <Icon className="w-16 h-16 text-nd-gold" />
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(project.status)}`}>
-                      {project.status}
-                    </span>
-                  </div>
+                {isActive && (
+                  <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-accent" aria-hidden="true" />
+                )}
+
+                <div className="flex items-start justify-between mb-5">
+                  <span className="font-mono text-[11px] text-white/90 tracking-[1px]">
+                    SYS.{String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className={`px-2.5 py-1 font-mono text-[9px] tracking-[0.8px] uppercase border ${getStatusClass(project.status)}`}>
+                    {project.status}
+                  </span>
                 </div>
 
-                {/* Project Content */}
-                <div className="space-y-4">
-                  <h3 className="text-xl font-display font-semibold text-white group-hover:text-nd-gold transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-gray-300 leading-relaxed">
-                    {project.description}
-                  </p>
+                <div className="w-12 h-12 border border-line flex items-center justify-center mb-5 text-accent-light">
+                  <Icon className="w-6 h-6" />
+                </div>
 
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-dark-bg border border-dark-border rounded-full text-xs text-gray-400"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <h3 className="text-[15px] md:text-[17px] font-bold text-white mb-3 leading-snug group-hover:text-accent-light transition-colors">
+                  {project.title}
+                </h3>
+                <p className="font-mono text-[12px] leading-[1.7] text-white/95 mb-5">
+                  {project.description}
+                </p>
 
-                  {/* External Link Button (only for competitions) */}
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-nd-gold hover:text-yellow-400 font-medium transition-colors group"
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-1 border border-white/25 font-mono text-[10px] tracking-[0.5px] text-white/90"
                     >
-                      Visit Competition
-                      <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    </a>
-                  )}
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              </div>
+
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center font-mono text-[10px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
+                  >
+                    Visit {project.title} competition
+                    <ArrowRight className="ml-2 w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                )}
+              </article>
             );
           })}
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-nd-blue to-nd-navy rounded-2xl p-8 border border-dark-border">
-            <h3 className="text-2xl font-display font-bold text-white mb-4">
-              Want to Join Our Projects?
-            </h3>
-            <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              We're always looking for passionate students to contribute to our cutting-edge UAV projects. 
-              No experience necessary - we'll teach you everything you need to know!
-            </p>
-            <a href="#contact" className="btn-primary inline-flex items-center group">
+        <div className="mt-14 border border-line p-8 md:p-10 bg-arch-bg">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <p className="font-mono text-[10px] tracking-[1px] text-accent-light mb-3">OPEN BAY</p>
+              <h3 className="headline text-[clamp(28px,4vw,42px)] text-white mb-3">Join a build cell.</h3>
+              <p className="text-[13px] leading-[1.7] text-white/90 max-w-md">
+                No prior flight experience required. We train members across airframe, electronics, and autonomy.
+              </p>
+            </div>
+            <a href="#contact" className="btn-primary self-start">
               Get Involved
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>

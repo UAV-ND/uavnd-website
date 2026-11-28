@@ -3,6 +3,7 @@ import { Mail, MapPin, Clock, Send, CheckCircle, AlertCircle } from 'lucide-reac
 import emailjs from '@emailjs/browser';
 import { useBackgroundVideo } from '../hooks/useBackgroundVideo';
 import { getPublicVideo } from '../utils/media';
+import SectionHeader from './SectionHeader';
 
 const CONTACT_VIDEO = getPublicVideo('chase.mp4');
 
@@ -26,6 +27,9 @@ const Contact: React.FC = () => {
       ...prev,
       [name]: value
     }));
+    if (submitStatus !== 'idle') {
+      setSubmitStatus('idle');
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -34,7 +38,6 @@ const Contact: React.FC = () => {
     setSubmitStatus('idle');
 
     try {
-      // EmailJS configuration
       const serviceId = 'service_lte9vqm';
       const publicKey = 'xr77qJGEOIsB7CFEN';
 
@@ -45,23 +48,13 @@ const Contact: React.FC = () => {
         email: formData.email
       };
 
-      console.log('Sending emails with params:', templateParams);
-      
-      // Send auto-reply to user
-      const autoReplyResult = await emailjs.send(serviceId, 'template_i0do3ts', templateParams, publicKey);
-      console.log('Auto-reply result:', autoReplyResult);
-      
-      // Send notification to uavnd@nd.edu
-      const forwardResult = await emailjs.send(serviceId, 'template_lfw1aqz', templateParams, publicKey);
-      console.log('Forward result:', forwardResult);
-      
+      await emailjs.send(serviceId, 'template_i0do3ts', templateParams, publicKey);
+      await emailjs.send(serviceId, 'template_lfw1aqz', templateParams, publicKey);
+
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (error: any) {
       console.error('EmailJS error:', error);
-      console.error('Error status:', error?.status);
-      console.error('Error text:', error?.text);
-      console.error('Full error object:', JSON.stringify(error, null, 2));
       setSubmitStatus('error');
     } finally {
       setIsSubmitting(false);
@@ -83,61 +76,66 @@ const Contact: React.FC = () => {
     },
     {
       icon: Clock,
-      title: "Meeting Times @ Fitzpatrick Hall of Engineering - B19",
-      details:[
-      "Mon: Software Subteam • 5:30-7:30 PM",
-      "Mon: Electrical Subteam • 6:30-8:30 PM",
-      "Tue: Vehicles Subteam • 6:30-8:30 PM",
-      "Wed: General Meeting • 7:00-9:00 PM",
+      title: "Meeting Times @ Fitzpatrick B19",
+      details: [
+        "Mon: Software Subteam • 5:30-7:30 PM",
+        "Mon: Electrical Subteam • 6:30-8:30 PM",
+        "Tue: Vehicles Subteam • 6:30-8:30 PM",
+        "Wed: General Meeting • 7:00-9:00 PM",
       ],
-      description: "Drop in anytime during these hour!"
+      description: "Drop in anytime during these hours"
     },
   ];
 
-
   return (
-    <section id="contact" className="section-padding bg-dark-bg relative overflow-hidden">
-      {/* Background video */}
+    <section id="contact" className="section-padding grain bg-ink relative overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none">
         {!videoError && (
           <video
             ref={videoRef}
-            className="w-full h-full object-cover opacity-25"
+            className="w-full h-full object-cover opacity-40"
             src={CONTACT_VIDEO}
             autoPlay
             muted
             loop
             playsInline
             preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
             onError={() => setVideoError(true)}
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/80" />
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-nd-gold/10 border border-nd-gold/20 text-nd-gold text-sm font-medium mb-6">
-            <Mail className="w-4 h-4 mr-2" />
-            Contact Us
-          </div>
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-white mb-6">
-            Get In Touch
-          </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Ready to join our mission or have questions about UAV technology? We'd love to hear from you!
-          </p>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Contact Form */}
-          <div className="card">
-            <h3 className="text-2xl font-display font-bold text-white mb-6">Send us a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="relative z-[2]">
+        <SectionHeader
+          index="07"
+          label="CONTACT"
+          title={<>Get in<br />touch.</>}
+          description="Ready to join the mission or have questions about UAV technology? Transmit below."
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-line border border-line">
+          <div className="bg-dark-surface/95 p-7 md:p-9">
+            <p className="font-mono text-[10px] tracking-[1px] text-accent-light mb-6">TRANSMIT MESSAGE</p>
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-5"
+              aria-describedby={
+                submitStatus === 'success'
+                  ? 'contact-success'
+                  : submitStatus === 'error'
+                    ? 'contact-error'
+                    : undefined
+              }
+            >
+              <p id="contact-required-note" className="font-mono text-[11px] text-white/90 mb-1">
+                All fields marked with an asterisk (*) are required.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-2">
-                    Full Name
+                  <label htmlFor="name" className="block font-mono text-[11px] tracking-[1px] text-white/90 mb-2">
+                    FULL NAME <span aria-hidden="true" className="text-accent-soft">*</span>
                   </label>
                   <input
                     type="text"
@@ -146,13 +144,21 @@ const Contact: React.FC = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-nd-gold focus:ring-1 focus:ring-nd-gold transition-colors"
+                    aria-required="true"
+                    aria-invalid={submitStatus === 'error' || undefined}
+                    aria-describedby={
+                      submitStatus === 'error'
+                        ? 'contact-required-note contact-error'
+                        : 'contact-required-note'
+                    }
+                    className="input-field"
                     placeholder="Your full name"
+                    autoComplete="name"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-                    Email Address
+                  <label htmlFor="email" className="block font-mono text-[11px] tracking-[1px] text-white/90 mb-2">
+                    EMAIL <span aria-hidden="true" className="text-accent-soft">*</span>
                   </label>
                   <input
                     type="email"
@@ -161,15 +167,23 @@ const Contact: React.FC = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-nd-gold focus:ring-1 focus:ring-nd-gold transition-colors"
+                    aria-required="true"
+                    aria-invalid={submitStatus === 'error' || undefined}
+                    aria-describedby={
+                      submitStatus === 'error'
+                        ? 'contact-required-note contact-error'
+                        : 'contact-required-note'
+                    }
+                    className="input-field"
                     placeholder="your.email@nd.edu"
+                    autoComplete="email"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-300 mb-2">
-                  Subject
+                <label htmlFor="subject" className="block font-mono text-[11px] tracking-[1px] text-white/90 mb-2">
+                  SUBJECT <span aria-hidden="true" className="text-accent-soft">*</span>
                 </label>
                 <select
                   id="subject"
@@ -177,7 +191,14 @@ const Contact: React.FC = () => {
                   value={formData.subject}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-lg text-white focus:outline-none focus:border-nd-gold focus:ring-1 focus:ring-nd-gold transition-colors"
+                  aria-required="true"
+                  aria-invalid={submitStatus === 'error' || undefined}
+                  aria-describedby={
+                    submitStatus === 'error'
+                      ? 'contact-required-note contact-error'
+                      : 'contact-required-note'
+                  }
+                  className="input-field"
                 >
                   <option value="">Select a subject</option>
                   <option value="join">I want to join the club</option>
@@ -190,8 +211,8 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-300 mb-2">
-                  Message
+                <label htmlFor="message" className="block font-mono text-[11px] tracking-[1px] text-white/90 mb-2">
+                  MESSAGE <span aria-hidden="true" className="text-accent-soft">*</span>
                 </label>
                 <textarea
                   id="message"
@@ -199,74 +220,90 @@ const Contact: React.FC = () => {
                   value={formData.message}
                   onChange={handleInputChange}
                   required
+                  aria-required="true"
+                  aria-invalid={submitStatus === 'error' || undefined}
+                  aria-describedby={
+                    submitStatus === 'success'
+                      ? 'contact-required-note contact-success'
+                      : submitStatus === 'error'
+                        ? 'contact-required-note contact-error'
+                        : 'contact-required-note'
+                  }
                   rows={6}
-                  className="w-full px-4 py-3 bg-dark-bg border border-dark-border rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-nd-gold focus:ring-1 focus:ring-nd-gold transition-colors resize-none"
-                  placeholder="Tell us about yourself, your interests, or any questions you have..."
+                  className="input-field resize-none"
+                  placeholder="Tell us about yourself, your interests, or any questions..."
                 />
               </div>
 
-              {/* Status Messages */}
               {submitStatus === 'success' && (
-                <div className="flex items-center space-x-2 text-green-400 bg-green-400/10 border border-green-400/20 rounded-lg p-3">
-                  <CheckCircle className="w-5 h-5" />
-                  <span>Message sent successfully! We'll get back to you soon.</span>
+                <div
+                  id="contact-success"
+                  role="status"
+                  aria-live="polite"
+                  className="flex items-center gap-2 text-vio-soft bg-vio/10 border border-vio/25 p-3 font-mono text-[11px]"
+                >
+                  <CheckCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span>Message sent. We&apos;ll get back to you soon.</span>
                 </div>
               )}
-              
+
               {submitStatus === 'error' && (
-                <div className="flex items-center space-x-2 text-red-400 bg-red-400/10 border border-red-400/20 rounded-lg p-3">
-                  <AlertCircle className="w-5 h-5" />
-                  <span>Failed to send message. Please try again or email us directly at uavnd@nd.edu</span>
+                <div
+                  id="contact-error"
+                  role="alert"
+                  aria-live="assertive"
+                  className="flex items-center gap-2 text-red-300 bg-red-500/10 border border-red-500/25 p-3 font-mono text-[11px]"
+                >
+                  <AlertCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span>Failed to send. Email uavnd@nd.edu directly.</span>
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-primary w-full inline-flex items-center justify-center group disabled:opacity-50 disabled:cursor-not-allowed"
+                className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
+                aria-busy={isSubmitting}
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
-                <Send className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <Send className="ml-2 w-4 h-4" aria-hidden="true" />
               </button>
             </form>
           </div>
 
-          {/* Contact Information */}
-          <div className="space-y-8">
-            {/* Contact Details */}
-            <div className="card">
-              <h3 className="text-2xl font-display font-bold text-white mb-6">Contact Information</h3>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => {
-                  const Icon = info.icon;
-                  return (
-                    <div key={index} className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-nd-gold/20 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-6 h-6 text-nd-gold" />
-                      </div>
-
-                      <div>
-                        <h4 className="text-lg font-semibold text-white mb-1">{info.title}</h4>
-
-                        {Array.isArray(info.details) ? (
-                          <div className = "text-nd-gold fond-medium mb-1 space-y-1">
-                            {info.details.map((detail) => (
-                              <div key={detail}>{detail}</div>
-                            ))}
-                          </div>
-                        ) : (
-                        <p className="text-nd-gold font-medium mb-1">{info.details}</p>
-                        )}
-                        <p className="text-gray-400 text-sm">{info.description}</p>
-                      </div>
-
-
+          <div className="bg-ink/95 p-7 md:p-9">
+            <p className="font-mono text-[10px] tracking-[1px] text-accent-light mb-6">STATION DATA</p>
+            <div className="space-y-0 border border-line">
+              {contactInfo.map((info) => {
+                const Icon = info.icon;
+                return (
+                  <div key={info.title} className="flex items-start gap-4 p-5 border-b border-line last:border-b-0">
+                    <div className="w-10 h-10 border border-line flex items-center justify-center flex-shrink-0 text-accent">
+                      <Icon className="w-4 h-4" />
                     </div>
-                  );
-                })}
-              </div>
+                    <div>
+                      <h4 className="text-[13px] font-bold text-paper uppercase tracking-tight mb-1">{info.title}</h4>
+                      {Array.isArray(info.details) ? (
+                        <div className="font-mono text-[12px] text-white space-y-1 mb-1">
+                          {info.details.map((detail) => (
+                            <div key={detail}>{detail}</div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="font-mono text-[12px] text-white mb-1">{info.details}</p>
+                      )}
+                      <p className="font-mono text-[12px] text-white/90">{info.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
+            <div className="mt-8 font-mono text-[11px] tracking-[0.5px] text-white/90 leading-[2]">
+              <div><span className="text-white">LAT</span> 41.7032° N</div>
+              <div><span className="text-white">LON</span> 86.2390° W</div>
+              <div><span className="text-white">FREQ</span> uavnd@nd.edu</div>
+            </div>
           </div>
         </div>
       </div>
