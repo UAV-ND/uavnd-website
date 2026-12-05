@@ -1,16 +1,27 @@
 import React from 'react';
-import { Mail, Linkedin, Award, Calendar, Users } from 'lucide-react';
+import { Mail, Linkedin, Award, Calendar, Users, User } from 'lucide-react';
 import jgImage from '../img/jg.jpeg';
 import winstonImage from '../img/winston.jpeg';
 import minjaeImage from '../img/minjae.png';
 import enochImage from '../img/enoch.png';
 import jessicaImage from '../img/jessica_headshot.png';
 import batyrkhanImage from '../img/bat_headshot.png';
-import adamImage from '../img/adam_kessou.png';
 import SectionHeader from './SectionHeader';
 
+type TeamMember = {
+  name: string;
+  role: string;
+  major: string;
+  year: string;
+  location?: string;
+  image?: string;
+  bio?: string;
+  linkedin: string;
+  email: string;
+};
+
 const Team: React.FC = () => {
-  const leadership = [
+  const leadership: TeamMember[] = [
     {
       name: "Winston Tumbelaka",
       role: "Project Manager",
@@ -23,8 +34,19 @@ const Team: React.FC = () => {
       email: "wtumbel2@nd.edu"
     },
     {
+      name: "Jonathan Granda Acaro",
+      role: "Chief Technical Engineer",
+      major: "CS & Spanish, Portuguese",
+      year: "Senior",
+      location: "Morristown, NJ",
+      image: jgImage,
+      bio: "Providing technical guidance and expertise in software development and hardware design for the team.",
+      linkedin: "https://www.linkedin.com/in/jonathan-granda-acaro/",
+      email: "jgrandaa@nd.edu"
+    },
+    {
       name: "Minjae Kim",
-      role: "Dir. of Research & Development",
+      role: "Director of R&D",
       major: "Electrical Engineering",
       year: "Senior",
       location: "Tamuning, GU",
@@ -34,22 +56,11 @@ const Team: React.FC = () => {
       email: "mkim26@nd.edu"
     },
     {
-      name: "Jonathan Granda",
-      role: "Chief Technical Engineer",
-      major: "Computer Science & Spanish, Portuguese & Brazilian Studies",
-      year: "Senior",
-      location: "Morristown, NJ",
-      image: jgImage,
-      bio: "Providing technical guidance and expertise in software development and hardware design for the team.",
-      linkedin: "https://www.linkedin.com/in/jonathan-granda-acaro/",
-      email: "jgrandaa@nd.edu"
-    },
-    {
-      name: "Enoch Hyo-Gun Lee",
-      role: "Dir. of Growth & Expansion",
+      name: "Enoch H. Lee",
+      role: "Director of Growth & Expansion",
       major: "Electrical Engineering",
       year: "Junior",
-      location: "Gyeonggi-do, South Korea",
+      location: "Seattle, WA",
       image: enochImage,
       bio: "Leading growth and expansion, coordinating club communications and outreach across campus and online.",
       linkedin: "https://www.linkedin.com/in/enoch-hyo-gun-lee/",
@@ -57,36 +68,33 @@ const Team: React.FC = () => {
     },
     {
       name: "Batyrkhan Alimzhanov",
-      role: "Aerodynamics & Structures Lead",
-      major: "Aerospace Engineering & Applied Mathematics",
+      role: "Corporate Relations & Funding Lead",
+      major: "Aerospace Engineering",
       year: "Sophomore",
-      location: "Staten Island, NY",
       image: batyrkhanImage,
-      bio: "Leading aerodynamics and structures work for the airframe and flight systems.",
+      bio: "Leading corporate partnerships and funding efforts that sustain club projects and competitions.",
       linkedin: "https://www.linkedin.com/in/batyrkhana/",
       email: "balimzha@nd.edu"
     },
     {
-      name: "Jessica Haro-Luna",
-      role: "Social Media Officer",
-      major: "Mechanical Engineering and Japanese Studies",
+      name: "Jessica Haro",
+      role: "Social Media Manager",
+      major: "Mechanical Engineering & Japanese",
       year: "Junior",
-      location: "South Bend, IN",
+      location: "Plymouth, IN",
       image: jessicaImage,
       bio: "Leading social media presence and showcasing projects and team culture.",
       linkedin: "https://www.linkedin.com/in/jessica-haro-",
       email: "jharo@nd.edu"
     },
     {
-      name: "Adam Kessou",
-      role: "Safety Officer",
-      major: "Computer Science",
-      year: "Sophomore",
-      location: "Montgomery, AL",
-      image: adamImage,
-      bio: "Ensuring safety of UAV operations and promoting responsible flight practices.",
-      linkedin: "https://www.linkedin.com/in/adam-kessou-30391a3a8/",
-      email: "akessou@nd.edu"
+      name: "Anneliese Kalman",
+      role: "Social Media Manager",
+      major: "Business Administration",
+      year: "Senior",
+      location: "Matthews, NC",
+      linkedin: "https://www.linkedin.com/in/anneliese-kalman-5b0113280/",
+      email: "akalman01@saintmarys.edu"
     }
   ];
 
@@ -127,24 +135,33 @@ const Team: React.FC = () => {
                 </span>
               </div>
 
-              <div className="w-full aspect-square overflow-hidden border border-line mb-4">
-                <img
-                  src={member.image}
-                  alt={`Portrait of ${member.name}, ${member.role}`}
-                  className="w-full h-full object-cover saturate-[0.85]"
-                  style={{
-                    objectPosition:
-                      member.name === 'Adam Kessou' ? 'center 20%' : 'center',
-                  }}
-                />
+              <div className="w-full aspect-square overflow-hidden border border-line mb-4 bg-[#1c2022]">
+                {member.image ? (
+                  <img
+                    src={member.image}
+                    alt={`Portrait of ${member.name}, ${member.role}`}
+                    className="w-full h-full object-cover saturate-[0.85] object-center"
+                  />
+                ) : (
+                  <div
+                    className="w-full h-full flex items-center justify-center text-white/25"
+                    aria-hidden="true"
+                  >
+                    <User className="w-[42%] h-[42%] stroke-[1.25]" />
+                  </div>
+                )}
               </div>
 
               <h4 className="text-[15px] font-bold text-paper mb-1">{member.name}</h4>
               <p className="font-mono text-[10px] text-white/90 mb-1">{member.major}</p>
               <p className="font-mono text-[11px] text-white/90 mb-3">
-                {member.year} · {member.location}
+                {member.location ? `${member.year} · ${member.location}` : member.year}
               </p>
-              <p className="font-mono text-[12px] leading-[1.7] text-white/95 mb-5">{member.bio}</p>
+              {member.bio ? (
+                <p className="font-mono text-[12px] leading-[1.7] text-white/95 mb-5">{member.bio}</p>
+              ) : (
+                <div className="mb-5" />
+              )}
 
               <div className="flex gap-4">
                 <a
