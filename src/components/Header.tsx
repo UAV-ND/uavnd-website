@@ -98,17 +98,12 @@ const Header: React.FC = () => {
       }`}
     >
       <nav className="h-full px-[5%] md:px-[4.5%] flex items-center justify-between gap-3" aria-label="Primary">
-        <a href="#home" className="flex items-center gap-2.5 sm:gap-3 md:gap-3.5 min-w-0">
+        <a href="#home" className="flex items-center min-w-0" aria-label="UAV ND home">
           <img
             src={logoImage}
-            alt="UAV ND logo"
-            className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 object-contain shrink-0"
+            alt="UAV ND"
+            className="h-10 sm:h-12 md:h-14 w-auto object-contain shrink-0"
           />
-          <span className="min-w-0">
-            <strong className="block text-lg sm:text-xl md:text-[24px] font-bold text-white tracking-[-0.5px] leading-none">
-              UAV ND
-            </strong>
-          </span>
         </a>
 
         <div className="hidden lg:flex items-center gap-2 font-mono text-[10px] tracking-[1px]">

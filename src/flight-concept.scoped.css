@@ -1,0 +1,155 @@
+#experience button, #experience input, #experience a{-webkit-tap-highlight-color:transparent}
+#experience button, #experience a{touch-action:manipulation}
+#experience button{font:inherit;color:inherit;cursor:pointer}
+#experience button{background:none;border:0}
+#experience a{color:inherit;text-decoration:none}
+#experience button:focus-visible, #experience a:focus-visible, #experience input:focus-visible, #experience summary:focus-visible{outline:2px solid #85a5ff;outline-offset:5px}
+#experience .mono{font-family:var(--mono);font-size:11px;line-height:1.6;letter-spacing:1px}
+#experience .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#experience{height:420vh;position:relative}
+#stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 70% 50%,#22282b 0%,#171b1e 54%,#141719 85%)}
+#experience .canvas-frame{position:absolute;inset:126px 4.5% 126px;pointer-events:none;background:linear-gradient(var(--paper),var(--paper)) left top/20px 1px no-repeat,linear-gradient(var(--paper),var(--paper)) left top/1px 20px no-repeat,linear-gradient(var(--paper),var(--paper)) right top/20px 1px no-repeat,linear-gradient(var(--paper),var(--paper)) right top/1px 20px no-repeat,linear-gradient(var(--paper),var(--paper)) right bottom/20px 1px no-repeat,linear-gradient(var(--paper),var(--paper)) right bottom/1px 20px no-repeat,linear-gradient(var(--paper),var(--paper)) left bottom/20px 1px no-repeat,linear-gradient(var(--paper),var(--paper)) left bottom/1px 20px no-repeat;opacity:.5}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#experience .copy{position:absolute;left:7%;top:25%;width:47%;z-index:2;pointer-events:none}
+#experience .eyebrow{color:var(--muted);font:10px var(--mono);letter-spacing:1.4px;margin-bottom:29px}
+#experience .eyebrow i{display:inline-block;width:6px;height:6px;background:var(--blue);margin-right:10px}
+#experience h1{font-size:clamp(55px,6.7vw,108px);font-weight:900;letter-spacing:-.055em;line-height:.93;margin:0 0 28px}
+#experience h1 em{font-style:normal;color:var(--paper)}
+#experience .copy-rule{height:2px;background:var(--paper);width:45px;margin:0 0 25px}
+#experience .copy p{font:11px/1.9 var(--mono);letter-spacing:.2px;max-width:270px;color:#c9ccca}
+#experience .principles{display:grid;gap:8px;font:11px var(--mono);margin:22px 0 0}
+#experience .hint{pointer-events:auto;display:flex;align-items:center;gap:12px;font:10px var(--mono);letter-spacing:1px;margin-top:30px;padding:0}
+#experience .hint span{display:grid;place-items:center;background:var(--blue);width:32px;height:32px}
+#experience .creed{position:absolute;right:7.3%;top:155px;text-align:right;font:bold 12px/1.7 var(--mono);letter-spacing:.8px}
+#experience .model-view{display:flex;position:absolute;right:7%;bottom:172px;gap:3px;z-index:3;border:1px solid var(--line);padding:4px;background:#17191aa8}
+#experience .model-view button{font:9px var(--mono);padding:7px 10px;letter-spacing:1px;color:var(--muted)}
+#experience .model-view button[aria-pressed=true]{color:var(--paper);background:#ffffff14}
+#experience .hero-meta{position:absolute;left:7%;bottom:152px;font:9px var(--mono);letter-spacing:.5px;color:#929796;line-height:2}
+#experience .hero-meta strong{color:#e6e8e2;font-weight:normal}
+#experience .caption{position:absolute;right:7%;bottom:149px;font:8px var(--mono);letter-spacing:.7px;color:#8d9392}
+#experience .sequence{position:absolute;right:2%;top:43%;display:grid;gap:12px;z-index:4}
+#experience .sequence button{font:10px var(--mono);padding:6px 7px;border-right:1px solid var(--line);color:#939796}
+#experience .sequence button.active{color:var(--paper);border-color:var(--blue)}
+#experience .bottom{position:absolute;left:4.5%;right:4.5%;bottom:24px;z-index:4}
+#experience .timeline{display:flex;align-items:center;gap:25px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+#experience .play{font:10px var(--mono);letter-spacing:.6px;min-width:134px;display:flex;gap:10px;align-items:center;padding:8px 0}
+#experience .play b{color:#8aaaff}
+#experience input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:2px;background:#ffffff30;accent-color:var(--blue);cursor:pointer;margin:12px 0}
+#experience input[type=range]::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:0;background:var(--blue)}
+#experience input[type=range]::-moz-range-thumb{width:10px;height:10px;border:0;border-radius:0;background:var(--blue)}
+#experience .percent{font:10px var(--mono);min-width:30px}
+#experience .hero-footer{display:flex;align-items:center;justify-content:space-between;padding-top:17px;font:9px var(--mono);letter-spacing:.8px}
+#experience .chapters{display:flex;gap:27px}
+#experience .chapters button{font:9px var(--mono);padding:3px 0;color:var(--muted);letter-spacing:.4px}
+#experience .chapters button.active{color:var(--paper)}
+#experience .chapters button.active:before{content:'▪ ';color:var(--blue)}
+#experience .hero-footer>a{color:#a7b9ed}
+#experience .progress{height:2px;width:0;position:absolute;top:90px;left:0;background:var(--blue);z-index:3}
+#experience .blue{color:#8facff}
+#experience .net-node{cursor:pointer;outline:none}
+#experience .net-node rect{fill:#1e2225;stroke:#4c5355;stroke-width:1}
+#experience .net-node:hover rect, #experience .net-node:focus-visible rect{stroke:#c9d5fc;fill:#29334b}
+#experience .net-node.active rect{stroke:#7e9cf2;fill:#23345a}
+#experience .net-node text{font-family:var(--mono);pointer-events:none}
+#experience .net-node .node-role{font-size:8px;fill:#a1adad;letter-spacing:.6px}
+#experience .net-node .node-name{font-size:11px;fill:#eee}
+#experience .net-edge{fill:none;stroke:#6f8bd2;stroke-width:1.2;opacity:.62}
+#experience .net-edge.connection{stroke:#9caaa8;stroke-dasharray:4 4}
+#experience .net-edge.focused{opacity:1;stroke-width:2.4}
+#experience .edge-label{font:8px var(--mono);fill:#b5c5ed;paint-order:stroke;stroke:#141617;stroke-width:5px}
+@media(min-width:1700px){#experience .copy{left:9%}}
+@media(max-width:1000px){#experience h1{font-size:7.4vw}#experience .copy{width:52%}#experience .creed{font-size:10px}}
+@media(max-width:700px){#experience .progress{top:72px}#stage{min-height:680px}#experience .canvas-frame{inset:97px 5% 119px}#experience .copy{left:8%;top:125px;width:86%}#experience .eyebrow{font-size:8px;margin-bottom:18px}#experience h1{font-size:clamp(44px,12vw,77px);margin-bottom:18px;max-width:95%}#experience .copy-rule{width:32px;height:1px;margin-bottom:14px}#experience .copy p{font-size:10px;line-height:1.6;max-width:260px}#experience .principles{font-size:9px;gap:6px;margin-top:16px}#experience .hint{display:none}#experience .creed{display:none}#experience .hero-meta{left:8%;bottom:135px;font-size:7px}#experience .hero-meta .coordinates{display:none}#experience .model-view{bottom:137px;right:8%;padding:2px}#experience .model-view button{font-size:7px;padding:6px}#experience .caption{display:none}#experience .sequence{right:1%;top:51%;gap:7px}#experience .sequence button{font-size:8px;padding:5px}#experience .bottom{left:5%;right:5%;bottom:20px}#experience .timeline{gap:12px;padding-bottom:12px}#experience .play{font-size:8px;min-width:107px}#experience .percent{font-size:9px}#experience .hero-footer{padding-top:14px}#experience .hero-footer>a{display:none}#experience .chapters{gap:16px;justify-content:space-between;width:100%}#experience .chapters button{font-size:7px}}
+@media(max-height:650px) and (min-width:701px){#stage{min-height:540px}#experience .copy{top:24%}#experience h1{font-size:6vw;margin-bottom:18px}#experience .eyebrow{margin-bottom:15px}#experience .copy p{font-size:10px}#experience .principles, #experience .hint{display:none}#experience .creed{top:120px}#experience .canvas-frame{inset:105px 4.5% 115px}#experience .model-view{bottom:147px}#experience .hero-meta{bottom:133px}#experience .caption{bottom:127px}}
+@media(max-height:700px) and (max-width:700px){#stage{min-height:0}#experience .copy{top:115px}#experience .copy h1{font-size:42px;margin-bottom:13px}#experience .copy .eyebrow{margin-bottom:14px}#experience .principles{display:none!important}#experience .copy p{font-size:9px}#experience .hero-meta{display:none}#experience .model-view{bottom:122px}#experience .canvas-frame{inset:95px 5% 110px}}
+#experience .vio-start{pointer-events:auto;display:block;padding:11px 0;margin-top:12px;font:9px var(--mono);letter-spacing:.8px;color:#c1f980;border-bottom:1px solid #b7ff2545;max-width:max-content}
+#experience .vio-start:hover{color:#d9ff9f}
+#experience .vio-panel{display:none;position:absolute;left:7%;top:57%;width:25%;max-width:340px;z-index:4}
+#experience .vio-status{display:flex;align-items:center;gap:8px;font:9px var(--mono);color:#b7ff25;letter-spacing:1px}
+#experience .vio-status i{width:5px;height:5px;background:#b7ff25;box-shadow:0 0 10px #b7ff2590}
+#experience .vio-metrics{display:flex;gap:30px;border-top:1px solid #b7ff2525;border-bottom:1px solid #b7ff2525;padding:18px 0;margin-top:18px}
+#experience .vio-metrics small{display:block;font:8px var(--mono);letter-spacing:.7px;color:#8e9e96;margin-bottom:8px}
+#experience .vio-metrics strong{font:23px var(--mono);font-weight:normal;color:#e6eddf}
+#experience .vio-legend{font:8px/2.1 var(--mono);color:#a0aca7;margin:15px 0}
+#experience .vio-legend span{display:block}
+#experience .vio-legend i{display:inline-block;width:14px;height:2px;background:#b7ff25;vertical-align:middle;margin-right:8px}
+#experience .vio-legend i.feature{width:3px;height:3px;background:#7ff7e1;margin-left:5px;margin-right:14px}
+#experience .vio-switches{display:flex;gap:5px;flex-wrap:wrap}
+#experience .vio-switches button{border:1px solid #ffffff20;padding:7px 8px;color:#82918a;font:8px var(--mono)}
+#experience .vio-switches button[aria-pressed=true]{color:#c2fba4;border-color:#b7ff2550;background:#b7ff2508}
+#experience .vio-simulation{font:8px/1.7 var(--mono);color:#849389;letter-spacing:.3px;margin-top:13px}
+#experience .is-vio .hero-meta{display:none}
+#experience .is-vio .copy h1{font-size:clamp(45px,5.1vw,78px)}
+#experience .is-vio .creed{color:#b7ff25}
+#experience .is-vio .caption{color:#a8c18f}
+#experience .is-vio .progress{background:#b7ff25}
+#experience .is-vio input[type=range]{accent-color:#b7ff25}
+#experience .is-vio input[type=range]::-webkit-slider-thumb{background:#b7ff25}
+#experience .is-vio input[type=range]::-moz-range-thumb{background:#b7ff25}
+@media(max-width:1000px) and (min-width:701px){#experience .vio-panel{width:29%;top:54%}#experience .vio-metrics{gap:18px;padding:13px 0}#experience .vio-legend{margin:10px 0}#experience .vio-simulation{font-size:7px}#experience .vio-switches button{font-size:7px;padding:6px}#experience .is-vio .copy{top:24%}}
+@media(max-width:700px){#experience .vio-start{font-size:8px;padding:7px 0;margin-top:13px}#experience .is-vio .copy{top:119px}#experience .is-vio .copy h1{font-size:36px;margin-bottom:12px}#experience .is-vio .copy .eyebrow{margin-bottom:12px}#experience .is-vio .copy .copy-rule{display:none}#experience .is-vio .copy p{font-size:9px;max-width:290px}#experience .vio-panel{left:8%;right:8%;top:292px;width:auto;max-width:none}#experience .vio-status{font-size:7px}#experience .vio-metrics{position:absolute;top:-6px;right:0;gap:15px;margin:0;padding:0;border:0}#experience .vio-metrics small{font-size:6px;margin-bottom:4px}#experience .vio-metrics strong{font-size:16px}#experience .vio-legend{font-size:6px;margin:9px 0 7px;line-height:1.5}#experience .vio-legend span{display:inline;margin-right:12px}#experience .vio-switches{gap:5px;margin-top:9px}#experience .vio-switches button{font-size:7px;padding:6px 8px}#experience .vio-simulation{font-size:6px;margin-top:7px}#experience .is-vio .hero-meta{display:none}#experience .is-vio .model-view{bottom:132px}}
+@media(max-height:700px) and (max-width:700px){#experience .is-vio .copy{top:108px}#experience .is-vio .copy h1{font-size:28px;margin-bottom:8px}#experience .is-vio .copy .eyebrow{margin-bottom:9px}#experience .is-vio .copy p{display:none}#experience .vio-panel{top:207px}#experience .vio-status{font-size:6px}#experience .vio-metrics strong{font-size:13px}#experience .vio-legend, #experience .vio-simulation{display:none}#experience .vio-switches{margin-top:14px}#experience .is-vio .model-view{bottom:118px}}
+@media(max-height:720px) and (min-width:701px){#experience .is-vio .copy{top:24%}#experience .is-vio .copy h1{font-size:48px}#experience .is-vio .copy p{font-size:10px}#experience .vio-panel{top:58%}#experience .vio-metrics{padding:9px 0;margin-top:12px}#experience .vio-metrics strong{font-size:18px}#experience .vio-metrics small{font-size:7px;margin-bottom:5px}#experience .vio-legend{display:none}#experience .vio-switches{margin-top:10px}#experience .vio-simulation{margin-top:8px;font-size:7px}}
+#experience .model-view select{font:9px var(--mono);color:#d4dbd8;background:#20262a;border:0;border-right:1px solid #ffffff25;padding:6px 20px 6px 8px;max-width:135px;cursor:pointer}
+#experience .model-view select:focus-visible{outline:2px solid #85a5ff}
+#experience .is-vio #detail-view{display:none}
+#experience .is-detail .copy h1{font-size:clamp(45px,5.5vw,80px)}
+@media(max-width:700px){#experience .model-view select{font-size:7px;max-width:106px;padding:5px 15px 5px 6px}#experience .is-detail .copy h1{font-size:40px}#experience .is-detail .copy p{font-size:9px}#experience .is-detail .hero-meta{display:none}}
+
+
+
+
+
+
+
+
+/* VIO-flight-only integration */
+#experience.is-vio-only {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0;
+}
+#experience.is-vio-only #stage {
+  position: relative !important;
+  top: 0 !important;
+  height: min(94vh, 1040px) !important;
+  min-height: 680px !important;
+}
+#experience.is-vio-only .copy,
+#experience.is-vio-only .sequence,
+#experience.is-vio-only .model-view,
+#experience.is-vio-only .caption,
+#experience.is-vio-only .bottom,
+#experience.is-vio-only .principles,
+#experience.is-vio-only .hint,
+#experience.is-vio-only .vio-start,
+#experience.is-vio-only .creed,
+#experience.is-vio-only .progress,
+#experience.is-vio-only .vio-switches {
+  display: none !important;
+}
+#experience.is-vio-only .vio-panel {
+  display: block !important;
+  top: 14%;
+  left: 5.5%;
+  width: min(32%, 340px);
+}
+#experience.is-vio-only .hero-meta {
+  display: block !important;
+  left: 5.5%;
+  bottom: 28px;
+  top: auto;
+  opacity: 0.9;
+}
+@media (max-width: 700px) {
+  #experience.is-vio-only .vio-panel {
+    left: 5%;
+    right: 5%;
+    top: 12%;
+    width: auto;
+  }
+  #experience.is-vio-only .hero-meta {
+    left: 5%;
+    bottom: 18px;
+  }
+}

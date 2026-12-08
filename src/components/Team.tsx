@@ -6,6 +6,7 @@ import minjaeImage from '../img/minjae.png';
 import enochImage from '../img/enoch.png';
 import jessicaImage from '../img/jessica_headshot.png';
 import batyrkhanImage from '../img/bat_headshot.png';
+import annelieseImage from '../img/anneliese_kalman.png';
 import SectionHeader from './SectionHeader';
 
 type TeamMember = {
@@ -93,6 +94,7 @@ const Team: React.FC = () => {
       major: "Business Administration",
       year: "Senior",
       location: "Matthews, NC",
+      image: annelieseImage,
       linkedin: "https://www.linkedin.com/in/anneliese-kalman-5b0113280/",
       email: "akalman01@saintmarys.edu"
     }
