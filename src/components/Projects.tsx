@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight, Drone, Zap } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import FlightExperience from './FlightExperience';
+import aimmLogo from '../img/aimm-icc.jpg';
+import rtxLogo from '../img/rtx.png';
 
 type Competition = {
   id: number;
@@ -10,11 +12,13 @@ type Competition = {
   summary: string;
   description: string;
   icon: typeof Drone;
+  logo?: { src: string; alt: string; width: number; height: number };
   technologies: string[];
   status: 'Active' | 'Research' | 'Archived';
   focus: string;
   link?: string;
   featured?: boolean;
+  experience?: React.ReactNode;
 };
 
 const Projects: React.FC = () => {
@@ -23,6 +27,7 @@ const Projects: React.FC = () => {
       id: 5,
       code: 'RTX.27',
       title: '2027 RTX Autonomous Vehicle Competition',
+      logo: { src: rtxLogo, alt: 'RTX logo', width: 3840, height: 2160 },
       summary: 'Timed autonomy under Raytheon sponsorship.',
       description:
         'Annual regional Raytheon-sponsored event where STEM students tackle timed autonomous vehicle challenges in friendly competition with other universities.',
@@ -37,6 +42,7 @@ const Projects: React.FC = () => {
       id: 6,
       code: 'AIMM.27',
       title: '2027 AIMM ICC Competition',
+      logo: { src: aimmLogo, alt: 'AIMM ICC logo', width: 432, height: 432 },
       summary: 'Maritime maneuver and intercept challenge.',
       description:
         'Artificial Intelligence Maritime Maneuver Indiana Collegiate Challenge — developing innovative drone solutions for maritime scenarios including drone-vs-drone intercept with prediction algorithms.',
@@ -108,9 +114,21 @@ const Projects: React.FC = () => {
             </span>
           </div>
 
-          <h3 className="headline text-[clamp(28px,4vw,52px)] text-white mb-3">
-            {featured.title}
-          </h3>
+          <div className="mb-3 flex items-center gap-3 sm:gap-5">
+            {featured.logo && (
+              <img
+                src={featured.logo.src}
+                alt={featured.logo.alt}
+                width={featured.logo.width}
+                height={featured.logo.height}
+                className="h-auto w-20 shrink-0 bg-white px-1.5 sm:w-28 sm:px-2 lg:w-32"
+                loading="lazy"
+              />
+            )}
+            <h3 className="headline min-w-0 text-[clamp(28px,4vw,52px)] text-white">
+              {featured.title}
+            </h3>
+          </div>
           <p className="font-mono text-[12px] tracking-[0.4px] text-accent-soft mb-3">
             {featured.summary}
           </p>
@@ -254,9 +272,20 @@ const Projects: React.FC = () => {
                   )}
 
                   <div>
-                    <div className="w-12 h-12 border border-line flex items-center justify-center text-accent-light mb-6">
-                      <Icon className="w-6 h-6" aria-hidden="true" />
-                    </div>
+                    {project.logo ? (
+                      <img
+                        src={project.logo.src}
+                        alt={project.logo.alt}
+                        width={project.logo.width}
+                        height={project.logo.height}
+                        className="mb-6 h-auto w-36 max-w-full rounded-full"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 border border-line flex items-center justify-center text-accent-light mb-6">
+                        <Icon className="w-6 h-6" aria-hidden="true" />
+                      </div>
+                    )}
                     <p className="font-mono text-[10px] tracking-[1px] text-white/55 mb-3">
                       MISSION FOCUS
                     </p>
@@ -270,6 +299,7 @@ const Projects: React.FC = () => {
                     <span>{isActive ? 'FIELD READY' : project.status.toUpperCase()}</span>
                   </div>
                 </div>
+                {project.experience}
               </article>
             );
           })}

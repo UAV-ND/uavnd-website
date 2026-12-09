@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { createTarotRenderer } from '../animations/tarotAircraft';
 import '../flight-concept.scoped.css';
 
 /**
@@ -21,10 +22,10 @@ const FlightExperience: React.FC = () => {
     document.querySelectorAll('script[data-uav-flight-runtime]').forEach((el) => el.remove());
     window.__UAV_FLIGHT_RUNTIME_READY__ = false;
     window.__UAV_FLIGHT_RUNTIME__ = undefined;
+    window.__UAV_CREATE_TAROT_RENDERER__ = createTarotRenderer;
 
     const script = document.createElement('script');
-    // Cache-bust so scroll-pause fix and boot changes always reload
-    script.src = `${process.env.PUBLIC_URL || ''}/flight-concept-runtime.js?v=vio-embed-6&t=${Date.now()}`;
+    script.src = `${process.env.PUBLIC_URL || ''}/flight-concept-runtime.js?v=vio-embed-13&t=${Date.now()}`;
     script.async = false;
     script.dataset.uavFlightRuntime = 'vio';
     script.onload = () => {
@@ -102,6 +103,7 @@ declare global {
   interface Window {
     __UAV_FLIGHT_RUNTIME__?: boolean | string;
     __UAV_FLIGHT_RUNTIME_READY__?: boolean;
+    __UAV_CREATE_TAROT_RENDERER__?: typeof createTarotRenderer;
   }
 }
 
