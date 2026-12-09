@@ -1,147 +1,305 @@
 import React from 'react';
-import { ArrowRight, Drone, Wifi, Shield, Zap } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Drone, Zap } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import FlightExperience from './FlightExperience';
+import aimmLogo from '../img/aimm-icc.jpg';
+import rtxLogo from '../img/rtx.png';
+
+type Competition = {
+  id: number;
+  code: string;
+  title: string;
+  summary: string;
+  description: string;
+  icon: typeof Drone;
+  logo?: { src: string; alt: string; width: number; height: number };
+  technologies: string[];
+  status: 'Active' | 'Research' | 'Archived';
+  focus: string;
+  link?: string;
+  featured?: boolean;
+  experience?: React.ReactNode;
+};
 
 const Projects: React.FC = () => {
-  const projects = [
-    {
-      id: 1,
-      title: "AI Grand Prix",
-      description: "Global autonomous drone racing competition founded by Anduril, challenging engineers to develop AI systems that pilot high-speed racing drones through dynamic courses with zero human control. Competing for a $500K prize pool.",
-      icon: Zap,
-      technologies: ["Autonomous Flight", "AI/ML", "Computer Vision", "Python", "Obstacle Avoidance"],
-      status: "Archived",
-      link: "https://www.theaigrandprix.com/"
-    },
-    {
-      id: 2,
-      title: "Drone Evader vs. Pursuer",
-      description: "Advanced drone interception system where one drone evades while another pursues using sophisticated prediction algorithms and real-time tracking.",
-      icon: Shield,
-      technologies: ["Prediction Algorithms", "Real-time Tracking", "Intercept Systems", "Evasion Tactics"],
-      status: "Research",
-    },
-    {
-      id: 3,
-      title: "Swarming & Autonomy",
-      description: "Advanced formation flying with obstacle avoidance, search-and-rescue grid sweeps, and dynamic perimeter patrol using autonomous drone coordination.",
-      icon: Zap,
-      technologies: ["Formation Flying", "Obstacle Avoidance", "Autonomous Navigation", "Grid Search"],
-      status: "Research",
-    },
-    {
-      id: 4,
-      title: "Networking & Resilience",
-      description: "Mesh relay chains, redundant control systems, and adaptive communication routing for robust drone fleet operations in challenging environments.",
-      icon: Wifi,
-      technologies: ["Mesh Networking", "Redundant Control", "Adaptive Routing", "Fleet Management"],
-      status: "Research",
-    },
+  const competitions: Competition[] = [
     {
       id: 5,
-      title: "2027 RTX Autonomous Vehicle Competition",
-      description: "Annual regional Raytheon-sponsored event where STEM students tackle timed autonomous vehicle challenges in friendly competition with other universities.",
+      code: 'RTX.27',
+      title: '2027 RTX Autonomous Vehicle Competition',
+      logo: { src: rtxLogo, alt: 'RTX logo', width: 3840, height: 2160 },
+      summary: 'Timed autonomy under Raytheon sponsorship.',
+      description:
+        'Annual regional Raytheon-sponsored event where STEM students tackle timed autonomous vehicle challenges in friendly competition with other universities.',
       icon: Drone,
-      technologies: ["Autonomous Vehicle", "Computer Vision", "AI/ML", "Prediction Algorithms"],
-      status: "Active",
-      link: "https://www.youtube.com/watch?v=TaiLjWskhFQ&t=7s"
+      technologies: ['Autonomous Vehicle', 'Computer Vision', 'AI/ML', 'Prediction Algorithms'],
+      status: 'Active',
+      focus: 'Perception → guidance → timed mission execution on a competitive course.',
+      link: 'https://www.youtube.com/watch?v=TaiLjWskhFQ&t=7s',
+      featured: true,
     },
     {
       id: 6,
-      title: "2027 AIMM ICC Competition",
-      description: "Artificial Intelligence Maritime Maneuver Indiana Collegiate Challenge - developing innovative drone solutions for maritime scenarios including drone-vs-drone intercept with prediction algorithms.",
+      code: 'AIMM.27',
+      title: '2027 AIMM ICC Competition',
+      logo: { src: aimmLogo, alt: 'AIMM ICC logo', width: 432, height: 432 },
+      summary: 'Maritime maneuver and intercept challenge.',
+      description:
+        'Artificial Intelligence Maritime Maneuver Indiana Collegiate Challenge — developing innovative drone solutions for maritime scenarios including drone-vs-drone intercept with prediction algorithms.',
       icon: Drone,
-      technologies: ["Python", "Computer Vision", "AI/ML", "Prediction Algorithms"],
-      status: "Active",
-      link: "https://www.trine.edu/innovation-one/aimm/index.aspx"
+      technologies: ['Python', 'Computer Vision', 'AI/ML', 'Prediction Algorithms'],
+      status: 'Active',
+      focus: 'Predictive intercept, maritime constraints, and resilient onboard decision-making.',
+      link: 'https://www.trine.edu/innovation-one/aimm/index.aspx',
+    },
+    {
+      id: 1,
+      code: 'AIGP',
+      title: 'AI Grand Prix',
+      summary: 'Zero-pilot racing for a global purse.',
+      description:
+        'Global autonomous drone racing competition founded by Anduril, challenging engineers to develop AI systems that pilot high-speed racing drones through dynamic courses with zero human control. Competing for a $500K prize pool.',
+      icon: Zap,
+      technologies: ['Autonomous Flight', 'AI/ML', 'Computer Vision', 'Python', 'Obstacle Avoidance'],
+      status: 'Archived',
+      focus: 'High-speed perception loops and aggressive trajectory planning.',
+      link: 'https://www.theaigrandprix.com/',
     },
   ];
 
-  const getStatusClass = (status: string) => {
+  const featured = competitions.find((c) => c.featured) ?? competitions[0];
+  const rest = competitions.filter((c) => c.id !== featured.id);
+
+  const getStatusClass = (status: Competition['status']) => {
     switch (status) {
       case 'Active':
         return 'status-active';
       case 'Research':
-      case 'Development':
         return 'status-research';
       default:
         return 'status-archived';
     }
   };
 
-  const sorted = [...projects].sort((a, b) => {
-    if (a.status === 'Active' && b.status !== 'Active') return -1;
-    if (a.status !== 'Active' && b.status === 'Active') return 1;
-    return 0;
-  });
-
   return (
-    <section id="competitions" className="section-padding grain bg-dark-surface">
-      <div className="relative z-[2]">
+    <section id="competitions" className="grain bg-dark-surface">
+      <div className="relative z-[2] section-padding pb-8 md:pb-10">
         <SectionHeader
           index="01"
           label="COMPETITIONS"
-          title={<>Innovation<br />in flight.</>}
+          title={
+            <>
+              Innovation
+              <br />
+              in flight.
+            </>
+          }
           description="From autonomous swarms to competitive racing — systems designed, built, and flown by undergraduates."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line">
-          {sorted.map((project, index) => {
+        <div className="max-w-4xl">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
+            <span className="font-mono text-[11px] tracking-[1px] text-white/80">
+              01 / {featured.code}
+            </span>
+            <span className="font-mono text-[9px] tracking-[1px] text-accent-light">
+              CURRENT SEASON
+            </span>
+            <span
+              className={`px-2.5 py-1 font-mono text-[9px] tracking-[0.8px] uppercase border ${getStatusClass(
+                featured.status
+              )}`}
+            >
+              {featured.status}
+            </span>
+          </div>
+
+          <div className="mb-3 flex items-center gap-3 sm:gap-5">
+            {featured.logo && (
+              <img
+                src={featured.logo.src}
+                alt={featured.logo.alt}
+                width={featured.logo.width}
+                height={featured.logo.height}
+                className="h-auto w-20 shrink-0 bg-white px-1.5 sm:w-28 sm:px-2 lg:w-32"
+                loading="lazy"
+              />
+            )}
+            <h3 className="headline min-w-0 text-[clamp(28px,4vw,52px)] text-white">
+              {featured.title}
+            </h3>
+          </div>
+          <p className="font-mono text-[12px] tracking-[0.4px] text-accent-soft mb-3">
+            {featured.summary}
+          </p>
+          <p className="text-[14px] leading-[1.75] text-white/90 mb-5 max-w-2xl">
+            {featured.description}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {featured.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="px-2 py-1 border border-white/20 font-mono text-[10px] tracking-[0.5px] text-white/85"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8">
+            {featured.link && (
+              <a
+                href={featured.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center font-mono text-[10px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
+              >
+                Open competition brief
+                <ArrowUpRight className="ml-2 w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            )}
+            <p className="font-mono text-[11px] text-white/55 m-0 max-w-md">
+              {featured.focus}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Native flight-concept experience — full width, in-page (not iframe) */}
+      <div className="relative z-[2] border-y border-line">
+        <FlightExperience />
+      </div>
+
+      <div className="relative z-[2] section-padding pt-10 md:pt-14">
+        <div className="mb-6 flex items-end justify-between gap-4">
+          <p className="font-mono text-[10px] tracking-[1px] text-white/70 m-0">
+            ADDITIONAL PROGRAMS · {String(rest.length).padStart(2, '0')}
+          </p>
+          <p className="hidden md:block font-mono text-[10px] tracking-[1px] text-accent-soft m-0">
+            ACTIVE · RESEARCH · ARCHIVE
+          </p>
+        </div>
+
+        <div className="space-y-px border border-line bg-line">
+          {rest.map((project, index) => {
             const Icon = project.icon;
             const isActive = project.status === 'Active';
+            const reverse = index % 2 === 1;
+
             return (
               <article
                 key={project.id}
-                className={`group relative p-6 md:p-7 min-h-[280px] transition-colors duration-300 ${
-                  isActive ? 'bg-[#2a2618]' : 'bg-ink hover:bg-[#24282a]'
+                className={`grid grid-cols-1 lg:grid-cols-12 bg-ink ${
+                  isActive ? 'bg-[#1f1c14]' : ''
                 }`}
               >
-                {isActive && (
-                  <span className="absolute left-0 top-0 bottom-0 w-[3px] bg-accent" aria-hidden="true" />
-                )}
-
-                <div className="flex items-start justify-between mb-5">
-                  <span className="font-mono text-[11px] text-white/90 tracking-[1px]">
-                    SYS.{String(index + 1).padStart(2, '0')}
-                  </span>
-                  <span className={`px-2.5 py-1 font-mono text-[9px] tracking-[0.8px] uppercase border ${getStatusClass(project.status)}`}>
-                    {project.status}
-                  </span>
-                </div>
-
-                <div className="w-12 h-12 border border-line flex items-center justify-center mb-5 text-accent-light">
-                  <Icon className="w-6 h-6" />
-                </div>
-
-                <h3 className="text-[15px] md:text-[17px] font-bold text-white mb-3 leading-snug group-hover:text-accent-light transition-colors">
-                  {project.title}
-                </h3>
-                <p className="font-mono text-[12px] leading-[1.7] text-white/95 mb-5">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.technologies.map((tech) => (
+                <div
+                  className={`lg:col-span-7 p-6 md:p-8 lg:p-10 ${
+                    reverse ? 'lg:order-2' : ''
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4 mb-5">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="font-mono text-[11px] tracking-[1px] text-white/80">
+                        {String(index + 2).padStart(2, '0')} / {project.code}
+                      </span>
+                      {isActive && (
+                        <span className="hidden sm:inline font-mono text-[9px] tracking-[1px] text-accent-light">
+                          CURRENT SEASON
+                        </span>
+                      )}
+                    </div>
                     <span
-                      key={tech}
-                      className="px-2 py-1 border border-white/25 font-mono text-[10px] tracking-[0.5px] text-white/90"
+                      className={`shrink-0 px-2.5 py-1 font-mono text-[9px] tracking-[0.8px] uppercase border ${getStatusClass(
+                        project.status
+                      )}`}
                     >
-                      {tech}
+                      {project.status}
                     </span>
-                  ))}
+                  </div>
+
+                  <h3 className="headline text-[clamp(26px,3.4vw,40px)] text-white mb-3">
+                    {project.title}
+                  </h3>
+                  <p className="font-mono text-[12px] tracking-[0.4px] text-accent-soft mb-4">
+                    {project.summary}
+                  </p>
+                  <p className="text-[14px] leading-[1.75] text-white/90 mb-6 max-w-2xl">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-1 border border-white/20 font-mono text-[10px] tracking-[0.5px] text-white/85"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center font-mono text-[10px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
+                    >
+                      Open competition brief
+                      <ArrowUpRight className="ml-2 w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
 
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center font-mono text-[10px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
-                  >
-                    Visit {project.title} competition
-                    <ArrowRight className="ml-2 w-3.5 h-3.5" aria-hidden="true" />
-                  </a>
-                )}
+                <div
+                  className={`lg:col-span-5 relative border-t lg:border-t-0 ${
+                    reverse
+                      ? 'lg:order-1 lg:border-r border-line'
+                      : 'lg:border-l border-line'
+                  } p-6 md:p-8 lg:p-10 flex flex-col justify-between min-h-[220px] ${
+                    isActive ? 'bg-[#2a2618]' : 'bg-[#141618]'
+                  }`}
+                >
+                  {isActive && (
+                    <span
+                      className={`absolute top-0 bottom-0 w-[3px] bg-accent ${
+                        reverse ? 'right-0' : 'left-0'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <div>
+                    {project.logo ? (
+                      <img
+                        src={project.logo.src}
+                        alt={project.logo.alt}
+                        width={project.logo.width}
+                        height={project.logo.height}
+                        className="mb-6 h-auto w-36 max-w-full rounded-full"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-12 h-12 border border-line flex items-center justify-center text-accent-light mb-6">
+                        <Icon className="w-6 h-6" aria-hidden="true" />
+                      </div>
+                    )}
+                    <p className="font-mono text-[10px] tracking-[1px] text-white/55 mb-3">
+                      MISSION FOCUS
+                    </p>
+                    <p className="text-[15px] leading-[1.6] text-white/95 max-w-sm">
+                      {project.focus}
+                    </p>
+                  </div>
+
+                  <div className="mt-8 pt-5 border-t border-white/10 font-mono text-[10px] tracking-[1px] text-white/50 flex items-center justify-between gap-3">
+                    <span>UAV ND SYSTEMS CELL</span>
+                    <span>{isActive ? 'FIELD READY' : project.status.toUpperCase()}</span>
+                  </div>
+                </div>
+                {project.experience}
               </article>
             );
           })}
