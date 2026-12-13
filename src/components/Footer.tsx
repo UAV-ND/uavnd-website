@@ -1,6 +1,7 @@
 import React from 'react';
 import { Github, Instagram, Linkedin } from 'lucide-react';
 import ndLeprechaun from '../img/nd-leprechaun.png';
+import { LAB_ROOM, MEETING_ROOM } from '../data/meetings';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -13,18 +14,19 @@ const Footer: React.FC = () => {
 
   const quickLinks = [
     { name: 'Competitions', href: '#competitions' },
-    { name: 'Documentation', href: '#documentation' },
     { name: 'About', href: '#about' },
     { name: 'Team', href: '#team' },
     { name: 'Sponsors', href: '#sponsors' },
+    { name: 'Outcomes', href: '#outcomes' },
     { name: 'Contact', href: '#contact' },
+    { name: 'Documentation', href: '#documentation' },
   ];
 
   return (
     <footer className="grain relative overflow-hidden bg-closing text-paper">
       <div className="relative z-[2] px-[6%] md:px-[7%] pt-[55px] md:pt-[78px] pb-6">
-        <div className="font-mono text-[10px] tracking-[1px] text-accent-light mb-6">
-          08 / NEXT FLIGHT
+        <div className="font-mono text-[11px] tracking-[1px] text-accent-light mb-6">
+          NEXT FLIGHT
         </div>
 
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12 md:mb-[70px]">
@@ -38,14 +40,15 @@ const Footer: React.FC = () => {
               Ready to<br />build.
             </h2>
           </div>
-          <a href="#contact" className="inline-flex items-center self-start px-5 py-4 bg-accent text-nd-blue font-mono text-[11px] tracking-[1px] uppercase hover:bg-accent-light transition-colors">
-            Contact the team →
-          </a>
+          <div className="flex flex-col sm:flex-row gap-3 self-start lg:self-end shrink-0">
+            <a href="#join" className="btn-primary sm:min-w-[180px]">Join UAV ND</a>
+            <a href="#partner" className="btn-primary sm:min-w-[180px]">Partner with us</a>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
           <div>
-            <p id="footer-nav-label" className="font-mono text-[10px] tracking-[1px] text-accent-soft mb-3">NAVIGATION</p>
+            <p id="footer-nav-label" className="font-mono text-[11px] tracking-[1px] text-accent-soft mb-3">NAVIGATION</p>
             <nav aria-labelledby="footer-nav-label">
               <ul className="space-y-2">
                 {quickLinks.map((link) => (
@@ -62,23 +65,24 @@ const Footer: React.FC = () => {
             </nav>
           </div>
           <div>
-            <p className="font-mono text-[10px] tracking-[1px] text-accent-soft mb-3">CONTACT</p>
+            <p className="font-mono text-[11px] tracking-[1px] text-accent-soft mb-3">CONTACT</p>
             <p className="font-mono text-[12px] text-white/90 mb-1">
               <a href="mailto:uavnd@nd.edu" className="hover:text-white transition-colors">uavnd@nd.edu</a>
             </p>
-            <p className="font-mono text-[12px] text-white/90">Fitzpatrick Hall · A54</p>
+            <p className="font-mono text-[12px] text-white/90">Lab: {LAB_ROOM}</p>
+            <p className="font-mono text-[12px] text-white/90">Meetings: {MEETING_ROOM}</p>
             <p className="font-mono text-[12px] text-white/90">Notre Dame, IN 46556</p>
           </div>
           <div>
-            <p className="font-mono text-[10px] tracking-[1px] text-accent-soft mb-3">CHANNELS</p>
-            <div className="flex gap-4">
+            <p className="font-mono text-[11px] tracking-[1px] text-accent-soft mb-3">CHANNELS</p>
+            <div className="flex gap-1 -ml-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
                   <a
                     key={social.name}
                     href={social.href}
-                    className="text-white hover:text-accent-soft transition-colors"
+                    className="inline-flex items-center justify-center w-11 h-11 text-white hover:text-accent-soft transition-colors"
                     aria-label={`UAV ND on ${social.name}`}
                     target="_blank"
                     rel="noopener noreferrer"

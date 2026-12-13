@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T19:05:47.207Z",
+  "title": "Design System: UAV ND",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#17191a",
+        "oklch": "oklch(21.2% 0.004 229.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262727",
+          "#444546",
+          "#646668",
+          "#87898b",
+          "#acaeaf",
+          "#d0d1d1",
+          "#eeeeef"
+        ]
+      },
+      "hangar-black": {
+        "role": "neutral",
+        "displayName": "Hangar Black",
+        "canonical": "#111314",
+        "oklch": "oklch(18.5% 0.004 229.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262727",
+          "#444546",
+          "#646668",
+          "#87898b",
+          "#acaeaf",
+          "#d0d1d1",
+          "#eeeeef"
+        ]
+      },
+      "bay-charcoal": {
+        "role": "neutral",
+        "displayName": "Bay Charcoal",
+        "canonical": "#1a1c1d",
+        "oklch": "oklch(22.5% 0.004 229.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262727",
+          "#444546",
+          "#646668",
+          "#87898b",
+          "#acaeaf",
+          "#d0d1d1",
+          "#eeeeef"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#efeee8",
+        "oklch": "oklch(94.8% 0.008 98.9)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272625",
+          "#464542",
+          "#676661",
+          "#8a8984",
+          "#afaeaa",
+          "#d1d1cf",
+          "#efeeed"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#d4d8d7",
+        "oklch": "oklch(87.9% 0.005 179.7)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252726",
+          "#434645",
+          "#636766",
+          "#878a89",
+          "#acaeae",
+          "#d0d1d1",
+          "#eeefee"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#ffffff26",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ],
+        "note": "White at ~15% alpha; ramp shown for the opaque base."
+      },
+      "runway-gold": {
+        "role": "primary",
+        "displayName": "Runway Gold",
+        "canonical": "#D4AF37",
+        "oklch": "oklch(76.7% 0.139 91.1)",
+        "tonalRamp": [
+          "#110a00",
+          "#312500",
+          "#594100",
+          "#846000",
+          "#a68502",
+          "#c2ac6d",
+          "#ddd0ad",
+          "#f7eed5"
+        ]
+      },
+      "gold-light": {
+        "role": "primary",
+        "displayName": "Gold Light",
+        "canonical": "#E5C76B",
+        "oklch": "oklch(83.7% 0.117 91.7)",
+        "tonalRamp": [
+          "#100b00",
+          "#2f2505",
+          "#564300",
+          "#7e6200",
+          "#a18731",
+          "#bfad78",
+          "#dbd1b3",
+          "#f5eed9"
+        ]
+      },
+      "gold-soft": {
+        "role": "primary",
+        "displayName": "Gold Soft",
+        "canonical": "#F0D48A",
+        "oklch": "oklch(87.7% 0.098 89.5)",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2e250c",
+          "#54430f",
+          "#7c6311",
+          "#9f8744",
+          "#bdad82",
+          "#dad0b8",
+          "#f5eedc"
+        ]
+      },
+      "workbench": {
+        "role": "neutral",
+        "displayName": "Workbench",
+        "canonical": "#e8e7df",
+        "oklch": "oklch(92.7% 0.011 100.8)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#272624",
+          "#464540",
+          "#67665f",
+          "#8a8983",
+          "#afaea9",
+          "#d1d1ce",
+          "#efeeec"
+        ]
+      },
+      "workbench-ink": {
+        "role": "neutral",
+        "displayName": "Workbench Ink",
+        "canonical": "#1a1c1d",
+        "oklch": "oklch(22.5% 0.004 229.0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262727",
+          "#444546",
+          "#646668",
+          "#87898b",
+          "#acaeaf",
+          "#d0d1d1",
+          "#eeeeef"
+        ]
+      },
+      "workbench-muted": {
+        "role": "neutral",
+        "displayName": "Workbench Muted",
+        "canonical": "#3f4540",
+        "oklch": "oklch(38.3% 0.012 150.4)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#252725",
+          "#424643",
+          "#626863",
+          "#858b86",
+          "#abafab",
+          "#cfd2cf",
+          "#edefed"
+        ]
+      },
+      "nd-navy": {
+        "role": "secondary",
+        "displayName": "ND Navy",
+        "canonical": "#0C2340",
+        "oklch": "oklch(25.5% 0.062 255.5)",
+        "tonalRamp": [
+          "#070b12",
+          "#1e2733",
+          "#35465d",
+          "#4e6889",
+          "#728bac",
+          "#9eb0c7",
+          "#c8d2df",
+          "#e8eff9"
+        ]
+      },
+      "signal-green": {
+        "role": "tertiary",
+        "displayName": "Signal Green",
+        "canonical": "#b7ff25",
+        "oklch": "oklch(91.8% 0.232 127.9)",
+        "tonalRamp": [
+          "#050f00",
+          "#182e00",
+          "#295200",
+          "#3d7a00",
+          "#629e00",
+          "#93bf53",
+          "#c2dca3",
+          "#e3f7cd"
+        ]
+      },
+      "signal-green-soft": {
+        "role": "tertiary",
+        "displayName": "Signal Green Soft",
+        "canonical": "#c1f980",
+        "oklch": "oklch(91.8% 0.162 129.6)",
+        "tonalRamp": [
+          "#060e00",
+          "#1b2d02",
+          "#305000",
+          "#467600",
+          "#6b9a28",
+          "#99bb76",
+          "#c5d9b2",
+          "#e6f4d8"
+        ]
+      },
+      "selected-bronze": {
+        "role": "neutral",
+        "displayName": "Selected Bronze",
+        "canonical": "#2a2618",
+        "oklch": "oklch(26.9% 0.025 94.1)",
+        "tonalRamp": [
+          "#0c0b08",
+          "#282621",
+          "#48453a",
+          "#6b6656",
+          "#8e897a",
+          "#b1aea3",
+          "#d3d1cb",
+          "#f0eeea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; short uppercase declaratives ending in a period."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Competition entries, card and callout headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and paragraphs."
+      },
+      "body-large": {
+        "displayName": "Body Large",
+        "purpose": "Hero lede."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kickers, eyebrows, nav, buttons, tags, badges, captions (uppercase)."
+      },
+      "mono-body": {
+        "displayName": "Mono Body",
+        "purpose": "Bios, document blurbs, form fields."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-edge",
+        "value": "inset 3px 0 #D4AF37",
+        "purpose": "Gold edge bar on the selected/featured card; the only content shadow."
+      },
+      {
+        "name": "menu-overlay",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Mobile navigation dropdown only."
+      },
+      {
+        "name": "header-glass",
+        "value": "background #17191aea + backdrop-filter: blur(15px)",
+        "purpose": "Scrolled header."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-control",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default easing for all UI transitions and entrances."
+      },
+      {
+        "name": "duration-hover",
+        "value": "200–300ms",
+        "purpose": "Color changes on links, buttons, cards."
+      },
+      {
+        "name": "fade-in",
+        "value": "opacity 0→1, 550ms ease-control",
+        "purpose": "Section and content entrance."
+      },
+      {
+        "name": "slide-up",
+        "value": "translateY(16px)→0 + opacity, 550ms ease-control",
+        "purpose": "Content entrance."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations clamp to 0.01ms; smooth scroll off",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "compact",
+        "value": "700px",
+        "note": "Custom max-width step for section padding and headline size."
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "texture": [
+      {
+        "name": "grain",
+        "value": "SVG fractalNoise overlay, baseFrequency .75, 3 octaves, 12% opacity",
+        "purpose": "Dark sections and the navy footer."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Runway Gold call to action with ND Navy mono label; the only filled action style.",
+      "html": "<button class=\"ds-btn-primary\">Explore Competitions</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;background:#D4AF37;color:#0C2340;border:2px solid #D4AF37;border-radius:0;padding:14px 24px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background-color .3s cubic-bezier(0.22, 1, 0.36, 1),border-color .3s cubic-bezier(0.22, 1, 0.36, 1)}.ds-btn-primary:hover{background:#E5C76B;border-color:#E5C76B}.ds-btn-primary:focus-visible{outline:2px solid #E5C76B;outline-offset:5px}.ds-btn-primary:active{background:#D4AF37}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined gold action, paired beside a primary button.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-btn-secondary\">Get Involved</button></div>",
+      "css": ".ds-stage{background:#17191a;padding:24px}.ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:#F0D48A;border:2px solid #E5C76B;border-radius:0;padding:14px 24px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background-color .3s cubic-bezier(0.22, 1, 0.36, 1),color .3s cubic-bezier(0.22, 1, 0.36, 1),border-color .3s cubic-bezier(0.22, 1, 0.36, 1)}.ds-btn-secondary:hover{background:#D4AF37;color:#0C2340;border-color:#D4AF37}.ds-btn-secondary:focus-visible{outline:2px solid #E5C76B;outline-offset:5px}.ds-btn-secondary:active{background:#E5C76B}"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Kicker row, uppercase declarative headline, and short description that opens every section.",
+      "html": "<section class=\"ds-section\"><div class=\"ds-kicker\"><span>01 / COMPETITIONS</span><span>UAV ND · NOTRE DAME</span></div><h2 class=\"ds-headline\">Innovation<br>in flight.</h2><p class=\"ds-lede\">From autonomous swarms to competitive racing — systems designed, built, and flown by undergraduates.</p></section>",
+      "css": ".ds-section{background:#111314;color:#efeee8;padding:48px 7%}.ds-kicker{display:flex;justify-content:space-between;border-top:1px solid #ffffff26;padding-top:18px;margin-bottom:42px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,.9)}.ds-kicker span:first-child{color:#fff}.ds-headline{margin:0 0 30px;font-family:'Space Grotesk', 'DM Sans', system-ui, sans-serif;font-weight:700;font-size:clamp(40px,5vw,76px);line-height:.98;letter-spacing:-.055em;text-transform:uppercase;color:#fff}.ds-lede{margin:0;max-width:320px;font-family:'DM Sans', system-ui, sans-serif;font-size:14px;line-height:1.7;color:rgba(255,255,255,.95)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat Ink panel with hairline border; border warms to gold on hover.",
+      "html": "<article class=\"ds-card\" tabindex=\"0\"><p class=\"ds-code\">BEN.01</p><h3 class=\"ds-card-title\">Talent Pipeline</h3><p class=\"ds-card-body\">Direct access to top engineering students for internships and full-time positions.</p></article>",
+      "css": ".ds-card{background:#17191a;color:#efeee8;border:1px solid #ffffff26;border-radius:0;padding:24px;max-width:320px;transition:border-color .3s cubic-bezier(0.22, 1, 0.36, 1)}.ds-card:hover{border-color:rgba(212,175,55,.5)}.ds-card:focus-visible{outline:2px solid #E5C76B;outline-offset:5px}.ds-card:active{border-color:#D4AF37}.ds-code{margin:0 0 16px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11px;color:rgba(255,255,255,.9)}.ds-card-title{margin:0 0 8px;font-family:'DM Sans', system-ui, sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;color:#efeee8}.ds-card-body{margin:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;line-height:1.7;color:rgba(255,255,255,.95)}"
+    },
+    {
+      "name": "Selected Card",
+      "kind": "card",
+      "refersTo": "card-selected",
+      "description": "Featured or current item: Selected Bronze fill with a 3px Runway Gold inset edge.",
+      "html": "<article class=\"ds-card-selected\"><p class=\"ds-sel-label\">Mission focus</p><p class=\"ds-sel-body\">Predictive intercept, maritime constraints, and resilient onboard decision-making.</p></article>",
+      "css": ".ds-card-selected{background:#2a2618;color:#efeee8;border:1px solid #ffffff26;border-radius:0;padding:24px;max-width:340px;box-shadow:inset 3px 0 #D4AF37}.ds-card-selected:hover{border-color:rgba(212,175,55,.5)}.ds-card-selected:focus-visible{outline:2px solid #E5C76B;outline-offset:5px}.ds-sel-label{margin:0 0 10px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.7)}.ds-sel-body{margin:0;font-family:'DM Sans', system-ui, sans-serif;font-size:14px;line-height:1.7}"
+    },
+    {
+      "name": "Tags and Status Badges",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Hairline tech tags and the three status badges (Active, Research, Archived).",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-badge ds-active\">Active</span><span class=\"ds-badge ds-research\">Research</span><span class=\"ds-badge ds-archived\">Archived</span><span class=\"ds-tag\">Computer Vision</span><span class=\"ds-tag\">Python</span></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#17191a;padding:20px}.ds-badge{padding:4px 10px;border:1px solid;border-radius:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:9px;letter-spacing:.8px;text-transform:uppercase}.ds-active{background:rgba(183,255,37,.15);color:#c1f980;border-color:rgba(183,255,37,.3)}.ds-research{background:rgba(212,175,55,.1);color:#E5C76B;border-color:rgba(212,175,55,.25)}.ds-archived{background:rgba(239,238,232,.05);color:rgba(255,255,255,.85);border-color:#ffffff26}.ds-tag{padding:4px 8px;border:1px solid rgba(255,255,255,.2);border-radius:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10px;letter-spacing:.5px;color:rgba(255,255,255,.85)}"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square mono form field; gold-light border on focus, red border when invalid.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Email *</span><input class=\"ds-input\" type=\"email\" placeholder=\"your.email@nd.edu\"></label>",
+      "css": ".ds-field{display:block;max-width:320px;background:#17191a;padding:20px}.ds-field-label{display:block;margin-bottom:8px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.9)}.ds-input{box-sizing:border-box;width:100%;padding:12px 16px;background:#17191a;color:#efeee8;border:1px solid #ffffff26;border-radius:0;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;transition:border-color .2s cubic-bezier(0.22, 1, 0.36, 1)}.ds-input::placeholder{color:rgba(255,255,255,.55)}.ds-input:hover{border-color:rgba(255,255,255,.35)}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#E5C76B}.ds-input:active{border-color:#E5C76B}.ds-input[aria-invalid=\"true\"]{border-color:#fca5a5}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-header",
+      "description": "Scrolled header: Ink glass with mono links that invert to navy-on-gold, Join button, and gold scroll-progress bar.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><span class=\"ds-logo\">UAV ND</span><div class=\"ds-links\"><a href=\"#\" class=\"ds-link\">Competitions</a><a href=\"#\" class=\"ds-link\">Docs</a><a href=\"#\" class=\"ds-link\">Team</a><a href=\"#\" class=\"ds-link\">Sponsors</a><a href=\"#\" class=\"ds-join\">Join</a></div><span class=\"ds-progress\"></span></nav>",
+      "css": ".ds-nav{position:relative;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 4.5%;background:#17191aea;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-bottom:1px solid #ffffff26}.ds-logo{font-family:'Space Grotesk', 'DM Sans', system-ui, sans-serif;font-weight:700;font-size:22px;letter-spacing:-.04em;color:#D4AF37}.ds-links{display:flex;align-items:center;gap:8px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase}.ds-link{color:#fff;font-weight:700;text-decoration:none;padding:8px 12px;transition:background-color .2s,color .2s}.ds-link:hover{background:#D4AF37;color:#0C2340}.ds-link:focus-visible,.ds-join:focus-visible{outline:2px solid #E5C76B;outline-offset:5px}.ds-link:active{background:#E5C76B;color:#0C2340}.ds-join{margin-left:8px;background:#D4AF37;color:#0C2340;font-weight:700;text-decoration:none;padding:12px 17px;transition:background-color .3s}.ds-join:hover{background:#E5C76B}.ds-progress{position:absolute;left:0;bottom:0;height:2px;width:35%;background:#D4AF37}"
+    },
+    {
+      "name": "Text Link with Arrow",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Mono gold-soft inline link for briefs and external resources.",
+      "html": "<div class=\"ds-stage-link\"><a href=\"#\" class=\"ds-arrow-link\">Open competition brief<svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div>",
+      "css": ".ds-stage-link{background:#111314;padding:24px}.ds-arrow-link{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#F0D48A;text-decoration:none;transition:color .2s}.ds-arrow-link:hover{color:#fff}.ds-arrow-link:focus-visible{outline:2px solid #E5C76B;outline-offset:5px}.ds-arrow-link:active{color:#E5C76B}.ds-icon{flex-shrink:0}"
+    },
+    {
+      "name": "Framed Figure",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Real photograph framed with 20px corner brackets and a mono figure caption.",
+      "html": "<figure class=\"ds-figure\"><div class=\"ds-frame\"><div class=\"ds-photo\"></div><span class=\"ds-b ds-tl\"></span><span class=\"ds-b ds-tr\"></span><span class=\"ds-b ds-bl\"></span><span class=\"ds-b ds-br\"></span></div><figcaption class=\"ds-cap\"><span>FIG. 02 — TEAM + AIRFRAME</span><span>FITZPATRICK HALL</span></figcaption></figure>",
+      "css": ".ds-figure{margin:0;max-width:360px;background:#17191a;padding:20px}.ds-frame{position:relative;padding:10px}.ds-photo{aspect-ratio:4/3;background:linear-gradient(160deg,#3f4a2e,#1f2618)}.ds-b{position:absolute;width:20px;height:20px;opacity:.5;border-color:#efeee8;border-style:solid;border-width:0}.ds-tl{top:0;left:0;border-top-width:1px;border-left-width:1px}.ds-tr{top:0;right:0;border-top-width:1px;border-right-width:1px}.ds-bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}.ds-br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}.ds-cap{display:flex;justify-content:space-between;margin-top:10px;font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:9px;letter-spacing:1px;color:rgba(255,255,255,.7)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Flight Line",
+    "overview": "A working airfield at dusk. The page is dark tarmac (Ink, Hangar Black), marked in Notre Dame gold the way a runway is marked in paint: sparingly, at the points where you are meant to act. Labels read like instrument placards, in small uppercase IBM Plex Mono with numbered section codes (`01 / COMPETITIONS`, `CREW.03`, `DOC.02`). Headlines are heavy, tightly tracked uppercase Space Grotesk set like stencilled hangar signage. Everything sits on square corners and 1px hairlines; nothing floats, glows or bounces.\n\nThe aircraft and the people are the content. Real drone footage, real airframes on real grass, real team portraits, and real competition logos carry the page; the chrome exists to frame them, often literally, with corner brackets and figure captions (`FIG. 02 — TEAM + AIRFRAME`). The rhythm alternates dark flight-line sections with an occasional warm, light \"workbench\" section where the build story is told, and closes on Notre Dame navy. The footer motto states the doctrine: **Precision · Restraint · Realism.**\n\nThis system rejects four looks. It is not a generic SaaS startup (no rounded cards, purple-blue gradients, glassmorphism or emoji). It is not a stock university page (no campus template, no stock students on lawns). It is not a gamer or sci-fi HUD (no neon overload, glitch effects or fake holograms; the instrument vocabulary stays quiet and factual). And it is not a cluttered club flyer (no competing colors, fonts and badges).",
+    "keyCharacteristics": [
+      "Dark, grain-textured base with a single gold accent reserved for action and current state.",
+      "Square corners everywhere (0 radius); structure comes from 1px hairlines and seams, not shadows.",
+      "Three-font system: Space Grotesk for display, DM Sans for reading, IBM Plex Mono for every label, tag and code.",
+      "Numbered, catalogued content: section codes, crew numbers, document numbers, figure captions.",
+      "Real photography and footage in place of illustration."
+    ],
+    "rules": [
+      {
+        "name": "The Runway Paint Rule",
+        "body": "Gold marks where to act or what is current: buttons, the header scroll-progress bar, the live competition. If gold appears on something you cannot click and that is not \"current\", it is decoration and should go.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Signal Rule",
+        "body": "Signal Green means \"active\" and nothing else. It never becomes a brand color, a hover state, or a highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Placard Rule",
+        "body": "If it is a label, code, tag, number, button or metadata, it is IBM Plex Mono and uppercase. If it is a sentence meant to be read, it is DM Sans. Space Grotesk is only for headlines.",
+        "section": "typography"
+      },
+      {
+        "name": "The 700 Ceiling Rule",
+        "body": "Space Grotesk is loaded at 500–700, so display weight is 700. Code still requests `font-black` (900), which the browser renders as 700; treat 700 as the true weight and do not add heavier faces.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tarmac Rule",
+        "body": "Surfaces lie flat on the ground. Separate things with a hairline or a tone step, never with a floating shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every corner square (radius 0), including new buttons, inputs, images and modals.",
+      "**Do** use Runway Gold (#D4AF37) only for actions and current state, with ND Navy (#0C2340) text on it.",
+      "**Do** separate content with 1px Hairline (#ffffff26) borders and seam grids, and with tone steps between Hangar Black, Ink and Bay Charcoal.",
+      "**Do** set every label, tag, button, code and caption in IBM Plex Mono, uppercase, 9–12px with 1px tracking.",
+      "**Do** write section headlines as short uppercase declaratives ending in a period, through the `SectionHeader` component with an `NN / LABEL` kicker.",
+      "**Do** show real aircraft, real footage and real team photos, framed with corner brackets and a mono figure caption.",
+      "**Do** keep motion to color and transform transitions of 200–550ms on `cubic-bezier(0.22, 1, 0.36, 1)`, and honor `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "**Don't** add rounded cards, purple-blue gradients, glassmorphism panels or emoji; this is not a generic SaaS startup.",
+      "**Don't** use stock campus photography or official-university template layouts.",
+      "**Don't** add neon glows, glitch effects, scanlines or fake holograms; the instrument language stays quiet and factual, never a gamer HUD.",
+      "**Don't** introduce new accent colors, extra fonts or piles of badges; one gold, one navy, one status green, three fonts.",
+      "**Don't** use drop shadows to separate content; the only shadow is the selected card's 3px gold inset bar.",
+      "**Don't** use Signal Green (#b7ff25) for anything except \"Active\" status.",
+      "**Don't** request Space Grotesk heavier than 700; it is not loaded."
+    ]
+  }
+}

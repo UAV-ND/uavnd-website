@@ -12,7 +12,7 @@ let W=innerWidth,H=Math.max((document.getElementById('stage')||{clientHeight:0})
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let reduced=motionPreference.matches;
 function resize(){const stageEl=$('stage');W=Math.max(stageEl.clientWidth||0,innerWidth||320);H=Math.max(stageEl.clientHeight||0,480);DPR=Math.min(devicePixelRatio||1,1.5);canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);canvas.style.width='100%';canvas.style.height='100%'}
-function setPlaying(v){playing=reduced?false:!!v;$('playIcon').textContent=playing?'Ⅱ':'▶';$('playText').textContent=playing?(progress>=.65?'PAUSE FLIGHT':'PAUSE SEQUENCE'):progress>.995?(flightOnly?'REPLAY FLIGHT':'REPLAY SEQUENCE'):(progress>=.65?'PLAY FLIGHT':'PLAY SEQUENCE');$('play').setAttribute('aria-pressed',String(playing))}
+function setPlaying(v){playing=reduced?false:!!v;$('playIcon').textContent=playing?'Ⅱ':'▶';$('playText').textContent=playing?(progress>=.65?'PAUSE FLIGHT':'PAUSE SEQUENCE'):progress>.995?(flightOnly?'REPLAY FLIGHT':'REPLAY SEQUENCE'):(progress>=.65?'PLAY FLIGHT':'PLAY SEQUENCE');$('play').removeAttribute('aria-pressed')}
 flightOnly=true;wireframe=false;detailView='airframe';progress=.72;
 
 function maxScroll(){return Math.max(1,$('experience').offsetHeight-$('stage').offsetHeight)}

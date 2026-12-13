@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Drone, Zap } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Drone, Trophy, Zap } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import FlightExperience from './FlightExperience';
 import aimmLogo from '../img/aimm-icc.jpg';
@@ -14,9 +14,13 @@ type Competition = {
   icon: typeof Drone;
   logo?: { src: string; alt: string; width: number; height: number };
   technologies: string[];
-  status: 'Active' | 'Research' | 'Archived';
+  status: 'Active' | 'Research' | 'Returning' | 'Archived';
+  statusLabel?: string;
   focus: string;
+  result?: string;
+  anchor?: string;
   link?: string;
+  linkLabel?: string;
   featured?: boolean;
   experience?: React.ReactNode;
 };
@@ -36,6 +40,8 @@ const Projects: React.FC = () => {
       status: 'Active',
       focus: 'Perception → guidance → timed mission execution on a competitive course.',
       link: 'https://www.youtube.com/watch?v=TaiLjWskhFQ&t=7s',
+      linkLabel: 'Watch the competition',
+      anchor: 'rtx',
       featured: true,
     },
     {
@@ -50,7 +56,10 @@ const Projects: React.FC = () => {
       technologies: ['Python', 'Computer Vision', 'AI/ML', 'Prediction Algorithms'],
       status: 'Active',
       focus: 'Predictive intercept, maritime constraints, and resilient onboard decision-making.',
+      result: 'AIMM ICC 2026: fastest mission completion time',
       link: 'https://www.trine.edu/innovation-one/aimm/index.aspx',
+      linkLabel: 'Competition website',
+      anchor: 'aimm',
     },
     {
       id: 1,
@@ -58,12 +67,16 @@ const Projects: React.FC = () => {
       title: 'AI Grand Prix',
       summary: 'Zero-pilot racing for a global purse.',
       description:
-        'Global autonomous drone racing competition founded by Anduril, challenging engineers to develop AI systems that pilot high-speed racing drones through dynamic courses with zero human control. Competing for a $500K prize pool.',
+        'Global autonomous drone racing competition founded by Anduril, challenging engineers to develop AI systems that pilot high-speed racing drones through dynamic courses with zero human control. UAV ND returns in 2027 to compete for the $500K prize pool.',
       icon: Zap,
       technologies: ['Autonomous Flight', 'AI/ML', 'Computer Vision', 'Python', 'Obstacle Avoidance'],
-      status: 'Archived',
+      status: 'Returning',
+      statusLabel: 'Returning 2027',
       focus: 'High-speed perception loops and aggressive trajectory planning.',
+      result: 'AI Grand Prix 2026: advanced to Virtual Qualifier 2',
       link: 'https://www.theaigrandprix.com/',
+      linkLabel: 'Competition website',
+      anchor: 'aigp',
     },
   ];
 
@@ -75,6 +88,7 @@ const Projects: React.FC = () => {
       case 'Active':
         return 'status-active';
       case 'Research':
+      case 'Returning':
         return 'status-research';
       default:
         return 'status-archived';
@@ -94,23 +108,23 @@ const Projects: React.FC = () => {
               in flight.
             </>
           }
-          description="From autonomous swarms to competitive racing — systems designed, built, and flown by undergraduates."
+          description="From maritime intercept to autonomous racing — systems designed, built, and flown by undergraduates."
         />
 
-        <div className="max-w-4xl">
+        <div id={featured.anchor} className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4">
             <span className="font-mono text-[11px] tracking-[1px] text-white/80">
               01 / {featured.code}
             </span>
-            <span className="font-mono text-[9px] tracking-[1px] text-accent-light">
+            <span className="font-mono text-[10px] tracking-[1px] text-accent-light">
               CURRENT SEASON
             </span>
             <span
-              className={`px-2.5 py-1 font-mono text-[9px] tracking-[0.8px] uppercase border ${getStatusClass(
+              className={`px-2.5 py-1 font-mono text-[10px] tracking-[0.8px] uppercase border ${getStatusClass(
                 featured.status
               )}`}
             >
-              {featured.status}
+              {featured.statusLabel ?? featured.status}
             </span>
           </div>
 
@@ -132,8 +146,20 @@ const Projects: React.FC = () => {
           <p className="font-mono text-[12px] tracking-[0.4px] text-accent-soft mb-3">
             {featured.summary}
           </p>
-          <p className="text-[14px] leading-[1.75] text-white/90 mb-5 max-w-2xl">
+          {featured.result && (
+            <p className="inline-flex items-center gap-2 border border-accent/40 bg-accent/10 px-3 py-2 mb-4 text-[14px] font-bold text-paper">
+              <Trophy className="w-4 h-4 shrink-0 text-accent" aria-hidden="true" />
+              {featured.result}
+            </p>
+          )}
+          <p className="text-[14px] leading-[1.75] text-white/90 mb-5 max-w-[33rem]">
             {featured.description}
+          </p>
+          <p className="text-[14px] text-white/85 mb-5">
+            2026 results:{' '}
+            <a href="#aimm" className="text-paper font-bold underline decoration-accent/50 underline-offset-4 hover:decoration-accent transition-colors">AIMM ICC fastest mission</a>
+            {' · '}
+            <a href="#aigp" className="text-paper font-bold underline decoration-accent/50 underline-offset-4 hover:decoration-accent transition-colors">AI Grand Prix Virtual Qualifier 2</a>
           </p>
 
           <div className="flex flex-wrap gap-1.5 mb-5">
@@ -153,9 +179,9 @@ const Projects: React.FC = () => {
                 href={featured.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center font-mono text-[10px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] font-mono text-[11px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
               >
-                Open competition brief
+                {featured.linkLabel ?? 'Competition website'}
                 <ArrowUpRight className="ml-2 w-3.5 h-3.5" aria-hidden="true" />
               </a>
             )}
@@ -176,9 +202,6 @@ const Projects: React.FC = () => {
           <p className="font-mono text-[10px] tracking-[1px] text-white/70 m-0">
             ADDITIONAL PROGRAMS · {String(rest.length).padStart(2, '0')}
           </p>
-          <p className="hidden md:block font-mono text-[10px] tracking-[1px] text-accent-soft m-0">
-            ACTIVE · RESEARCH · ARCHIVE
-          </p>
         </div>
 
         <div className="space-y-px border border-line bg-line">
@@ -190,6 +213,7 @@ const Projects: React.FC = () => {
             return (
               <article
                 key={project.id}
+                id={project.anchor}
                 className={`grid grid-cols-1 lg:grid-cols-12 bg-ink ${
                   isActive ? 'bg-[#1f1c14]' : ''
                 }`}
@@ -205,17 +229,17 @@ const Projects: React.FC = () => {
                         {String(index + 2).padStart(2, '0')} / {project.code}
                       </span>
                       {isActive && (
-                        <span className="hidden sm:inline font-mono text-[9px] tracking-[1px] text-accent-light">
+                        <span className="hidden sm:inline font-mono text-[10px] tracking-[1px] text-accent-light">
                           CURRENT SEASON
                         </span>
                       )}
                     </div>
                     <span
-                      className={`shrink-0 px-2.5 py-1 font-mono text-[9px] tracking-[0.8px] uppercase border ${getStatusClass(
+                      className={`shrink-0 px-2.5 py-1 font-mono text-[10px] tracking-[0.8px] uppercase border ${getStatusClass(
                         project.status
                       )}`}
                     >
-                      {project.status}
+                      {project.statusLabel ?? project.status}
                     </span>
                   </div>
 
@@ -225,7 +249,13 @@ const Projects: React.FC = () => {
                   <p className="font-mono text-[12px] tracking-[0.4px] text-accent-soft mb-4">
                     {project.summary}
                   </p>
-                  <p className="text-[14px] leading-[1.75] text-white/90 mb-6 max-w-2xl">
+                  {project.result && (
+                    <p className="inline-flex items-center gap-2 border border-accent/40 bg-accent/10 px-3 py-2 mb-5 text-[14px] font-bold text-paper">
+                      <Trophy className="w-4 h-4 shrink-0 text-accent" aria-hidden="true" />
+                      {project.result}
+                    </p>
+                  )}
+                  <p className="text-[14px] leading-[1.75] text-white/90 mb-6 max-w-[33rem]">
                     {project.description}
                   </p>
 
@@ -245,9 +275,9 @@ const Projects: React.FC = () => {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center font-mono text-[10px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
+                      className="inline-flex items-center min-h-[44px] font-mono text-[11px] tracking-[1px] uppercase text-accent-soft hover:text-white transition-colors"
                     >
-                      Open competition brief
+                      {project.linkLabel ?? 'Competition website'}
                       <ArrowUpRight className="ml-2 w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   )}
@@ -258,7 +288,7 @@ const Projects: React.FC = () => {
                     reverse
                       ? 'lg:order-1 lg:border-r border-line'
                       : 'lg:border-l border-line'
-                  } p-6 md:p-8 lg:p-10 flex flex-col justify-between min-h-[220px] ${
+                  } p-6 md:p-8 lg:p-10 flex flex-col justify-between lg:min-h-[220px] ${
                     isActive ? 'bg-[#2a2618]' : 'bg-[#141618]'
                   }`}
                 >
@@ -271,33 +301,32 @@ const Projects: React.FC = () => {
                     />
                   )}
 
-                  <div>
+                  <div className="flex items-center gap-5 lg:block">
                     {project.logo ? (
                       <img
                         src={project.logo.src}
                         alt={project.logo.alt}
                         width={project.logo.width}
                         height={project.logo.height}
-                        className="mb-6 h-auto w-36 max-w-full rounded-full"
+                        className="h-auto w-20 lg:w-36 max-w-full rounded-full shrink-0 lg:mb-6"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="w-12 h-12 border border-line flex items-center justify-center text-accent-light mb-6">
+                      <div className="w-12 h-12 border border-line flex items-center justify-center text-accent-light shrink-0 lg:mb-6">
                         <Icon className="w-6 h-6" aria-hidden="true" />
                       </div>
                     )}
-                    <p className="font-mono text-[10px] tracking-[1px] text-white/55 mb-3">
+                    <div className="min-w-0">
+                    <p className="font-mono text-[11px] tracking-[1px] text-white/70 mb-2 lg:mb-3">
                       MISSION FOCUS
                     </p>
                     <p className="text-[15px] leading-[1.6] text-white/95 max-w-sm">
                       {project.focus}
                     </p>
+                    </div>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-white/10 font-mono text-[10px] tracking-[1px] text-white/50 flex items-center justify-between gap-3">
-                    <span>UAV ND SYSTEMS CELL</span>
-                    <span>{isActive ? 'FIELD READY' : project.status.toUpperCase()}</span>
-                  </div>
+
                 </div>
                 {project.experience}
               </article>
@@ -308,15 +337,15 @@ const Projects: React.FC = () => {
         <div className="mt-14 border border-line p-8 md:p-10 bg-arch-bg">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <p className="font-mono text-[10px] tracking-[1px] text-accent-light mb-3">OPEN BAY</p>
-              <h3 className="headline text-[clamp(28px,4vw,42px)] text-white mb-3">Join a build cell.</h3>
-              <p className="text-[13px] leading-[1.7] text-white/90 max-w-md">
+              <p className="font-mono text-[11px] tracking-[1px] text-accent-light mb-3">OPEN BAY</p>
+              <h3 className="headline text-[clamp(28px,4vw,42px)] text-white mb-3">Join a systems team.</h3>
+              <p className="text-[14px] leading-[1.7] text-white/90 max-w-md m-0">
                 No prior flight experience required. We train members across airframe, electronics, and autonomy.
               </p>
             </div>
-            <a href="#contact" className="btn-primary self-start">
-              Get Involved
-              <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+            <a href="#join" className="btn-secondary self-start md:self-auto shrink-0">
+              How to join
+              <ArrowDown className="ml-2 w-4 h-4" aria-hidden="true" />
             </a>
           </div>
         </div>
