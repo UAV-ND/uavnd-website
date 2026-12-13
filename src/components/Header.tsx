@@ -2,13 +2,17 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, X, Github, Instagram, Linkedin } from 'lucide-react';
 import logoImage from '../img/logo.png';
 import ndMonogram from '../img/nd-monogram.png';
+import UsFlag from './UsFlag';
 
-const NdMonogram: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <img
-    src={ndMonogram}
-    alt="Notre Dame Athletics monogram"
-    className={`h-10 w-10 sm:h-12 sm:w-12 md:h-14 md:w-14 object-contain shrink-0 ${className}`}
-  />
+const HeaderMarks: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <div className={`items-center gap-2 shrink-0 ${className}`}>
+    <img
+      src={ndMonogram}
+      alt="Notre Dame Athletics monogram"
+      className="h-12 w-12 md:h-14 md:w-14 object-contain"
+    />
+    <UsFlag className="block h-[43px] w-auto md:h-[50px]" />
+  </div>
 );
 
 const Header: React.FC = () => {
@@ -155,7 +159,7 @@ const Header: React.FC = () => {
           <a href="#partner" className="btn-join ml-2">
             PARTNER<span className="sr-only"> with UAV ND</span>
           </a>
-          <NdMonogram className="ml-2" />
+          <HeaderMarks className="flex ml-2" />
         </div>
 
         <div className="flex lg:hidden items-center gap-1.5 sm:gap-3 shrink-0">
@@ -165,7 +169,7 @@ const Header: React.FC = () => {
           <a href="#partner" className="btn-join px-2.5 sm:px-[17px]">
             PARTNER<span className="sr-only"> with UAV ND</span>
           </a>
-          <NdMonogram className="hidden sm:block" />
+          <HeaderMarks className="hidden sm:flex" />
           <button
             ref={menuButtonRef}
             type="button"

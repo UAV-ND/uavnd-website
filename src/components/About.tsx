@@ -2,7 +2,6 @@ import React from 'react';
 import { MapPin, Trophy } from 'lucide-react';
 import membersPhoto from '../img/DSC00175.JPG';
 import SectionHeader from './SectionHeader';
-import UsFlag from './UsFlag';
 import { LAB_ROOM, MEETING_ROOM } from '../data/meetings';
 
 const About: React.FC = () => {
@@ -53,24 +52,22 @@ const About: React.FC = () => {
         <SectionHeader
           index="02"
           label="ABOUT"
-          aside={<UsFlag className="block w-[180px] md:w-[clamp(260px,34vw,500px)] md:mt-[0.55vw] h-auto shadow-[0_1px_0_rgba(23,25,26,0.25)]" />}
           title={<>Every part.<br />One purpose.</>}
           light
         >
           <div className="max-w-[560px]">
             <div className="h-[2px] w-[45px] bg-workbench-ink mb-6" aria-hidden="true" />
-            <div className="text-[clamp(20px,1.9vw,26px)] leading-[1.35] font-bold tracking-[-0.01em] text-workbench-ink mb-5">
-              We are preparing the next generation of American engineers and building American strength in
-              autonomous flight.
-            </div>
-            <div className="text-[16px] leading-[1.7] text-workbench-ink mb-3">
-              To educate, inspire, and innovate at Notre Dame — preparing engineers through UAV design,
-              construction, testing, and implementation.
-            </div>
-            <div className="text-[14px] leading-[1.7] text-workbench-muted">
-              Hands-on design, fabrication, and flight testing — the real aircraft behind the flight simulation
-              above.
-            </div>
+            <p className="!max-w-none !text-[clamp(20px,1.9vw,26px)] !leading-[1.35] font-bold tracking-[-0.01em] !text-workbench-ink">
+              At Notre Dame, we educate, inspire, and innovate through hands-on UAV work: designing, building,
+              and flight-testing the real aircraft behind the simulation above.
+            </p>
+            <p className="!mt-5 !max-w-none !text-base">
+              Our mission is to prepare the next generation of engineers by giving students responsibility for
+              decisions that affect how an aircraft performs. Students from different disciplines learn to weigh
+              design trade-offs, troubleshoot together when a test reveals a problem, and use flight data to
+              improve the next design. Along the way, they build the technical judgment and teamwork skills
+              they’ll need to take on complex engineering projects.
+            </p>
           </div>
         </SectionHeader>
 
