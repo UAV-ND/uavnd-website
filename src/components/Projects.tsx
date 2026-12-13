@@ -2,8 +2,6 @@ import React from 'react';
 import { ArrowDown, ArrowUpRight, Drone, Trophy, Zap } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import FlightExperience from './FlightExperience';
-import AigpExperience from './AigpExperience';
-import aigpLogo from '../img/ai-gp-wordmark.svg';
 import aimmLogo from '../img/aimm-icc.jpg';
 import rtxLogo from '../img/rtx.png';
 
@@ -14,7 +12,7 @@ type Competition = {
   summary: string;
   description: string;
   icon: typeof Drone;
-  logo?: { src: string; alt: string; width: number; height: number; layout?: 'wordmark' };
+  logo?: { src: string; alt: string; width: number; height: number };
   technologies: string[];
   status: 'Active' | 'Research' | 'Returning' | 'Archived';
   statusLabel?: string;
@@ -67,13 +65,6 @@ const Projects: React.FC = () => {
       id: 1,
       code: 'AIGP',
       title: 'AI Grand Prix',
-      logo: {
-        src: aigpLogo,
-        alt: 'AI Grand Prix wordmark',
-        width: 530,
-        height: 86,
-        layout: 'wordmark',
-      },
       summary: 'Zero-pilot racing for a global purse.',
       description:
         'Global autonomous drone racing competition founded by Anduril, challenging engineers to develop AI systems that pilot high-speed racing drones through dynamic courses with zero human control. UAV ND returns in 2027 to compete for the $500K prize pool.',
@@ -86,7 +77,6 @@ const Projects: React.FC = () => {
       link: 'https://www.theaigrandprix.com/',
       linkLabel: 'Competition website',
       anchor: 'aigp',
-      experience: <AigpExperience />,
     },
   ];
 
@@ -138,14 +128,14 @@ const Projects: React.FC = () => {
             </span>
           </div>
 
-          <div className="mb-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+          <div className="mb-3 flex items-center gap-3 sm:gap-5">
             {featured.logo && (
               <img
                 src={featured.logo.src}
                 alt={featured.logo.alt}
                 width={featured.logo.width}
                 height={featured.logo.height}
-                className="h-auto w-32 max-w-full shrink-0 bg-white px-2 sm:w-40 lg:w-48"
+                className="h-auto w-20 shrink-0 bg-white px-1.5 sm:w-28 sm:px-2 lg:w-32"
                 loading="lazy"
               />
             )}
@@ -219,7 +209,6 @@ const Projects: React.FC = () => {
             const Icon = project.icon;
             const isActive = project.status === 'Active';
             const reverse = index % 2 === 1;
-            const hasWordmark = project.logo?.layout === 'wordmark';
 
             return (
               <article
@@ -312,19 +301,14 @@ const Projects: React.FC = () => {
                     />
                   )}
 
-                  <div className={hasWordmark
-                    ? 'flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5 lg:block'
-                    : 'flex items-center gap-5 lg:block'}
-                  >
+                  <div className="flex items-center gap-5 lg:block">
                     {project.logo ? (
                       <img
                         src={project.logo.src}
                         alt={project.logo.alt}
                         width={project.logo.width}
                         height={project.logo.height}
-                        className={`h-auto max-w-full shrink-0 lg:mb-6 ${hasWordmark
-                          ? 'w-52 bg-[#dedede] px-3 py-3 sm:w-64 lg:w-72 lg:px-4 lg:py-4'
-                          : 'w-20 rounded-full lg:w-36'}`}
+                        className="h-auto w-20 lg:w-36 max-w-full rounded-full shrink-0 lg:mb-6"
                         loading="lazy"
                       />
                     ) : (
