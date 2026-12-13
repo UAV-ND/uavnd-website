@@ -20,12 +20,12 @@ function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
-        <Documentation />
         <About />
         <Team />
         <Sponsors />
         <Outcomes />
         <Contact />
+        <Documentation />
       </main>
       <Footer />
     </div>

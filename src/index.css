@@ -137,7 +137,7 @@
   }
 
   .btn-join {
-    @apply inline-flex items-center bg-accent text-nd-blue font-bold font-mono text-[10px] tracking-[1px] uppercase px-[17px] py-3 hover:bg-accent-light transition-colors duration-300;
+    @apply inline-flex items-center justify-center min-h-[44px] bg-accent text-nd-blue font-bold font-mono text-[11px] tracking-[1px] uppercase px-[17px] hover:bg-accent-light transition-colors duration-300;
     border-radius: 0;
   }
 
@@ -251,7 +251,7 @@
   }
 
   .input-field {
-    @apply w-full px-4 py-3 bg-ink border border-line text-paper placeholder:text-white/55 font-mono text-[12px] focus:outline-none focus:border-accent-light transition-colors;
+    @apply w-full px-4 py-3 bg-ink border border-line text-paper placeholder:text-white/55 font-mono text-[16px] md:text-[12px] focus:outline-none focus:border-accent-light transition-colors;
     border-radius: 0;
   }
 
@@ -282,7 +282,7 @@
   }
 
   .section-kicker {
-    font-size: 10px;
+    font-size: 11px;
     margin-bottom: 32px;
   }
 

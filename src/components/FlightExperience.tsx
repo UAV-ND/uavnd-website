@@ -25,7 +25,7 @@ const FlightExperience: React.FC = () => {
     window.__UAV_CREATE_TAROT_RENDERER__ = createTarotRenderer;
 
     const script = document.createElement('script');
-    script.src = `${process.env.PUBLIC_URL || ''}/flight-concept-runtime.js?v=vio-embed-13&t=${Date.now()}`;
+    script.src = `${process.env.PUBLIC_URL || ''}/flight-concept-runtime.js?v=vio-embed-14&t=${Date.now()}`;
     script.async = false;
     script.dataset.uavFlightRuntime = 'vio';
     script.onload = () => {
@@ -88,6 +88,33 @@ const FlightExperience: React.FC = () => {
             SIMULATED LANDMARKS AND TRAJECTORY
           </p>
         </aside>
+
+        {/* Pause control: inline styles beat the scoped `#experience button` reset. */}
+        <button
+          id="play"
+          type="button"
+          style={{
+            position: 'absolute',
+            right: '7%',
+            bottom: 24,
+            zIndex: 5,
+            minHeight: 44,
+            padding: '0 14px',
+            display: 'inline-flex',
+            alignItems: 'center',
+            fontFamily: "'IBM Plex Mono', ui-monospace, monospace",
+            fontSize: 11,
+            fontWeight: 700,
+            letterSpacing: '1px',
+            textTransform: 'uppercase',
+            color: '#F0D48A',
+            background: 'rgba(23,25,26,0.85)',
+            border: '1px solid rgba(255,255,255,0.15)',
+          }}
+        >
+          <span id="playIcon" style={{ display: 'none' }} aria-hidden="true" />
+          <span id="playText">Pause flight</span>
+        </button>
 
         <div className="hero-meta">
           <strong>TAROT 650 / VIO FLIGHT</strong>
