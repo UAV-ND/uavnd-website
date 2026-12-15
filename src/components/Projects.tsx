@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Drone, Trophy, Zap } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import FlightExperience from './FlightExperience';
 import AigpExperience from './AigpExperience';
+import AimmExperience from './AimmExperience';
 import aigpLogo from '../img/ai-gp-wordmark.svg';
 import aimmLogo from '../img/aimm-icc.jpg';
 import rtxLogo from '../img/rtx.png';
@@ -61,6 +62,7 @@ const Projects: React.FC = () => {
       link: 'https://www.trine.edu/innovation-one/aimm/index.aspx',
       linkLabel: 'Competition website',
       anchor: 'aimm',
+      experience: <AimmExperience />,
     },
     {
       id: 1,
