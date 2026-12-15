@@ -7,11 +7,9 @@ import tpDoc from '../docs/uavnd_tp__submission.pdf';
 import safetyDoc from '../docs/uavnd_safety_handbook.pdf';
 
 const documents = [
-  { code: 'DOC.01', title: 'AUVSI Technical Design Paper (submission)', category: 'Technical', year: '2021', file: tpDoc, size: '1.1MB' },
-  { code: 'DOC.02', title: 'Safety Handbook', category: 'Safety', year: '2020–21', file: safetyDoc, size: '170KB' },
-  { code: 'DOC.03', title: 'Club Charter', category: 'Governance', year: '2020–21', file: charterDoc, size: '238KB' },
-  { code: 'DOC.04', title: 'Club Constitution', category: 'Governance', year: '2020–21', file: constitutionDoc, size: '65KB' },
-  { code: 'DOC.05', title: 'Club Flyer', category: 'Information', year: '2020–21', file: flyerDoc, size: '492KB' },
+  { code: 'DOC.01', title: 'Club Charter', category: 'Governance', year: '2020–21', file: charterDoc, size: '238KB' },
+  { code: 'DOC.02', title: 'Club Constitution', category: 'Governance', year: '2020–21', file: constitutionDoc, size: '65KB' },
+  { code: 'DOC.03', title: 'Safety Handbook', category: 'Safety', year: '2020–21', file: safetyDoc, size: '170KB' },
 ];
 
 const Documentation: React.FC = () => {
