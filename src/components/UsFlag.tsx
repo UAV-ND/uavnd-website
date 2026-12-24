@@ -29,7 +29,14 @@ const UsFlag: React.FC<{ className?: string; title?: string }> = ({
   className = '',
   title = 'Flag of the United States',
 }) => (
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title} className={className}>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    width={W}
+    height={H}
+    role="img"
+    aria-label={title}
+    className={className}
+  >
     <rect width={W} height={H} fill="#FFFFFF" />
     {Array.from({ length: 7 }, (_, i) => (
       <rect key={i} y={i * 2 * STRIPE} width={W} height={STRIPE} fill="#B22234" />

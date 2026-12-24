@@ -5,13 +5,13 @@ import ndMonogram from '../img/nd-monogram.png';
 import UsFlag from './UsFlag';
 
 const HeaderMarks: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`items-center gap-2 shrink-0 ${className}`}>
+  <div className={`items-center gap-1.5 sm:gap-2 shrink-0 ${className}`}>
     <img
       src={ndMonogram}
       alt="Notre Dame Athletics monogram"
-      className="h-12 w-12 md:h-14 md:w-14 object-contain"
+      className="hidden sm:block h-12 w-12 md:h-14 md:w-14 object-contain"
     />
-    <UsFlag className="block h-[43px] w-auto md:h-[50px]" />
+    <UsFlag className="block h-6 w-auto min-[360px]:h-7 min-[400px]:h-8 sm:h-[43px] md:h-[50px]" />
   </div>
 );
 
@@ -126,12 +126,12 @@ const Header: React.FC = () => {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="h-full px-[5%] md:px-[4.5%] flex items-center justify-between gap-3" aria-label="Primary">
+      <nav className="h-full px-3 min-[360px]:px-[5%] md:px-[4.5%] flex items-center justify-between gap-2 min-[400px]:gap-3" aria-label="Primary">
         <a href="#home" className="flex items-center min-w-0" aria-label="UAV ND home">
           <img
             src={logoImage}
             alt="UAV ND"
-            className="h-10 sm:h-12 md:h-14 w-auto object-contain shrink-0"
+            className="h-8 min-[360px]:h-9 min-[400px]:h-10 sm:h-12 md:h-14 w-auto object-contain shrink-0"
           />
         </a>
 
@@ -162,14 +162,14 @@ const Header: React.FC = () => {
           <HeaderMarks className="flex ml-2" />
         </div>
 
-        <div className="flex lg:hidden items-center gap-1.5 sm:gap-3 shrink-0">
-          <a href="#join" className="btn-join px-2.5 sm:px-[17px]">
+        <div className="flex lg:hidden items-center gap-1 min-[360px]:gap-1.5 sm:gap-3 shrink-0">
+          <a href="#join" className="btn-join px-2 min-[360px]:px-2.5 sm:px-[17px]">
             JOIN<span className="sr-only"> UAV ND</span>
           </a>
-          <a href="#partner" className="btn-join px-2.5 sm:px-[17px]">
+          <a href="#partner" className="btn-join px-2 min-[360px]:px-2.5 sm:px-[17px]">
             PARTNER<span className="sr-only"> with UAV ND</span>
           </a>
-          <HeaderMarks className="hidden sm:flex" />
+          <HeaderMarks className="flex" />
           <button
             ref={menuButtonRef}
             type="button"
